@@ -69,7 +69,6 @@ import { deleteInviteRooms } from '../../../../client/syncWriter/utils';
 
 const COMPACT_CARD_WIDTH = 548;
 
-  const { t } = useTranslation();
 const hasBadWords = (invite: InviteData): boolean =>
   testBadWords(invite.roomName) ||
   testBadWords(invite.roomTopic ?? '') ||
