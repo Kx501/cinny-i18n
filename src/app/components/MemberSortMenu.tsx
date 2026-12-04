@@ -1,8 +1,18 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import FocusTrap from 'focus-trap-react';
 import React from 'react';
 import { config, Menu, MenuItem, Text } from 'folds';
 import { stopPropagation } from '../utils/keyboard';
 import { useMemberSortMenu } from '../hooks/useMemberSort';
+import { useRoomMembersAPI } from '../hooks/useRoomMembers';
 
 type MemberSortMenuProps = {
   requestClose: () => void;
@@ -10,7 +20,8 @@ type MemberSortMenuProps = {
   onSelect: (index: number) => void;
 };
 export function MemberSortMenu({ selected, onSelect, requestClose }: MemberSortMenuProps) {
-  const memberSortMenu = useMemberSortMenu();
+  const membersAPI = useRoomMembersAPI();
+  const memberSortMenu = useMemberSortMenu(membersAPI.getName);
 
   return (
     <FocusTrap

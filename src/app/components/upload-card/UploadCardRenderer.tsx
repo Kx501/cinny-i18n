@@ -1,21 +1,30 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React, { ReactNode, useEffect } from 'react';
+import { printMatrixError } from 'neurone/lib/matrix-request';
 import { Box, Chip, Icon, IconButton, Icons, Text, color, config, toRem } from 'folds';
 import { useTranslation, Trans } from 'react-i18next';
 import { UploadCard, UploadCardError, UploadCardProgress } from './UploadCard';
 import { UploadStatus, UploadSuccess, useBindUploadAtom } from '../../state/upload';
-import { useMatrixClient } from '../../hooks/useMatrixClient';
-import { TUploadContent } from '../../utils/matrix';
+import { UploadContent } from '../../utils/matrix';
 import { bytesToSize, getFileTypeIcon } from '../../utils/common';
 import {
-  roomUploadAtomFamily,
-  TUploadItem,
-  TUploadMetadata,
+  roomUploadContentToUploadAtom,
+  UploadItem,
+  UploadMetadata,
 } from '../../state/room/roomInputDrafts';
 import { useObjectURL } from '../../hooks/useObjectURL';
 import { useMediaConfig } from '../../hooks/useMediaConfig';
 
 type PreviewImageProps = {
-  fileItem: TUploadItem;
+  fileItem: UploadItem;
 };
 function PreviewImage({ fileItem }: PreviewImageProps) {
   const { originalFile, metadata } = fileItem;
@@ -29,14 +38,14 @@ function PreviewImage({ fileItem }: PreviewImageProps) {
         height: toRem(152),
         filter: metadata.markedAsSpoiler ? 'blur(44px)' : undefined,
       }}
-      alt={originalFile.name}
+      alt={originalFile instanceof File ? originalFile.name : 'Untitled'}
       src={fileUrl}
     />
   );
 }
 
 type PreviewVideoProps = {
-  fileItem: TUploadItem;
+  fileItem: UploadItem;
 };
 function PreviewVideo({ fileItem }: PreviewVideoProps) {
   const { originalFile, metadata } = fileItem;
@@ -57,7 +66,7 @@ function PreviewVideo({ fileItem }: PreviewVideoProps) {
 }
 
 type MediaPreviewProps = {
-  fileItem: TUploadItem;
+  fileItem: UploadItem;
   onSpoiler: (marked: boolean) => void;
   children: ReactNode;
 };
@@ -102,9 +111,9 @@ function MediaPreview({ fileItem, onSpoiler, children }: MediaPreviewProps) {
 
 type UploadCardRendererProps = {
   isEncrypted?: boolean;
-  fileItem: TUploadItem;
-  setMetadata: (fileItem: TUploadItem, metadata: TUploadMetadata) => void;
-  onRemove: (file: TUploadContent) => void;
+  fileItem: UploadItem;
+  setMetadata: (fileItem: UploadItem, metadata: UploadMetadata) => void;
+  onRemove: (file: UploadContent) => void;
   onComplete?: (upload: UploadSuccess) => void;
 };
 export function UploadCardRenderer({
@@ -114,14 +123,13 @@ export function UploadCardRenderer({
   onRemove,
   onComplete,
 }: UploadCardRendererProps) {
-  const mx = useMatrixClient();
   const { t } = useTranslation();
   const mediaConfig = useMediaConfig();
   const allowSize = mediaConfig['m.upload.size'] || Infinity;
 
-  const uploadAtom = roomUploadAtomFamily(fileItem.file);
+  const uploadAtom = roomUploadContentToUploadAtom(fileItem.file);
   const { metadata } = fileItem;
-  const { upload, startUpload, cancelUpload } = useBindUploadAtom(mx, uploadAtom, isEncrypted);
+  const { upload, startUpload, cancelUpload } = useBindUploadAtom(uploadAtom, isEncrypted);
   const { file } = upload;
   const fileSizeExceeded = file.size >= allowSize;
 
@@ -193,7 +201,11 @@ export function UploadCardRenderer({
           )}
           {upload.status === UploadStatus.Error && (
             <UploadCardError>
-              <Text size="T200">{upload.error.message}</Text>
+              <Text size="T200">
+                {upload.error instanceof Error
+                  ? upload.error.message
+                  : printMatrixError(upload.error)}
+              </Text>
             </UploadCardError>
           )}
           {upload.status === UploadStatus.Idle && fileSizeExceeded && (
@@ -211,7 +223,7 @@ export function UploadCardRenderer({
       }
     >
       <Text size="H6" truncate>
-        {file.name}
+        {file instanceof File ? file.name : 'Untitled'}
       </Text>
       {upload.status === UploadStatus.Success && (
         <Icon style={{ color: color.Success.Main }} src={Icons.Check} size="100" />

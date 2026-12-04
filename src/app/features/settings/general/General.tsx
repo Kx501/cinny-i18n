@@ -1,3 +1,12 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React, {
   ChangeEventHandler,
   FormEventHandler,
@@ -35,7 +44,7 @@ import { SUPPORTED_LANGUAGES } from '../../../i18n';
 import { Page, PageContent, PageHeader } from '../../../components/page';
 import { SequenceCard } from '../../../components/sequence-card';
 import { useSetting } from '../../../state/hooks/settings';
-import { DateFormat, MessageLayout, MessageSpacing, settingsAtom } from '../../../state/settings';
+import { DateFormat, MessageLayout, MessageSpacing } from '../../../state/settings';
 import { SettingTile } from '../../../components/setting-tile';
 import { KeySymbol } from '../../../utils/key-symbol';
 import { isMacOS } from '../../../utils/user-agent';
@@ -179,7 +188,7 @@ const ThemeSelector = as<'div', ThemeSelectorProps>(
 function SelectTheme({ disabled }: { disabled?: boolean }) {
   const themes = useThemes();
   const themeNames = useThemeNames();
-  const [themeId, setThemeId] = useSetting(settingsAtom, 'themeId');
+  const [themeId, setThemeId] = useSetting('themeId');
   const [menuCords, setMenuCords] = useState<RectCords>();
   const selectedTheme = themes.find((theme) => theme.id === themeId) ?? LightTheme;
 
@@ -242,8 +251,8 @@ function SystemThemePreferences() {
   const themeKind = useSystemThemeKind();
   const themeNames = useThemeNames();
   const themes = useThemes();
-  const [lightThemeId, setLightThemeId] = useSetting(settingsAtom, 'lightThemeId');
-  const [darkThemeId, setDarkThemeId] = useSetting(settingsAtom, 'darkThemeId');
+  const [lightThemeId, setLightThemeId] = useSetting('lightThemeId');
+  const [darkThemeId, setDarkThemeId] = useSetting('darkThemeId');
 
   const lightThemes = themes.filter((theme) => theme.kind === ThemeKind.Light);
   const darkThemes = themes.filter((theme) => theme.kind === ThemeKind.Dark);
@@ -360,7 +369,7 @@ function SystemThemePreferences() {
 }
 
 function PageZoomInput() {
-  const [pageZoom, setPageZoom] = useSetting(settingsAtom, 'pageZoom');
+  const [pageZoom, setPageZoom] = useSetting('pageZoom');
   const [currentZoom, setCurrentZoom] = useState(`${pageZoom}`);
 
   const handleZoomChange: ChangeEventHandler<HTMLInputElement> = (evt) => {
@@ -405,9 +414,9 @@ function PageZoomInput() {
 
 function Appearance() {
   const { t } = useTranslation();
-  const [systemTheme, setSystemTheme] = useSetting(settingsAtom, 'useSystemTheme');
-  const [monochromeMode, setMonochromeMode] = useSetting(settingsAtom, 'monochromeMode');
-  const [twitterEmoji, setTwitterEmoji] = useSetting(settingsAtom, 'twitterEmoji');
+  const [systemTheme, setSystemTheme] = useSetting('useSystemTheme');
+  const [monochromeMode, setMonochromeMode] = useSetting('monochromeMode');
+  const [twitterEmoji, setTwitterEmoji] = useSetting('twitterEmoji');
 
   return (
     <Box direction="Column" gap="100">
@@ -767,7 +776,7 @@ function PresetDateFormat({ value, onChange }: PresetDateFormatProps) {
 
 function SelectDateFormat() {
   const { t } = useTranslation();
-  const [dateFormatString, setDateFormatString] = useSetting(settingsAtom, 'dateFormatString');
+  const [dateFormatString, setDateFormatString] = useSetting('dateFormatString');
   const [selectedDateFormat, setSelectedDateFormat] = useState(dateFormatString);
   const customDateFormat = selectedDateFormat === '';
 
@@ -794,7 +803,7 @@ function SelectDateFormat() {
 
 function DateAndTime() {
   const { t } = useTranslation();
-  const [hour24Clock, setHour24Clock] = useSetting(settingsAtom, 'hour24Clock');
+  const [hour24Clock, setHour24Clock] = useSetting('hour24Clock');
 
   return (
     <Box direction="Column" gap="100">
@@ -813,11 +822,39 @@ function DateAndTime() {
   );
 }
 
+function RoomList() {
+  const { t } = useTranslation();
+  const [roomListShowAvatar, setRoomListShowAvatar] = useSetting('roomListShowAvatar');
+  const [roomListByActivity, setRoomListByActivity] = useSetting('roomListByActivity');
+
+  return (
+    <Box direction="Column" gap="100">
+      <Text size="L400">{t('features:settings.general.room_list')}</Text>
+      <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
+        <SettingTile
+          title={t('features:settings.general.room_avatars')}
+          after={
+            <Switch variant="Primary" value={roomListShowAvatar} onChange={setRoomListShowAvatar} />
+          }
+        />
+      </SequenceCard>
+      <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
+        <SettingTile
+          title={t('features:settings.general.sort_by_activity')}
+          after={
+            <Switch variant="Primary" value={roomListByActivity} onChange={setRoomListByActivity} />
+          }
+        />
+      </SequenceCard>
+    </Box>
+  );
+}
+
 function Editor() {
   const { t } = useTranslation();
-  const [enterForNewline, setEnterForNewline] = useSetting(settingsAtom, 'enterForNewline');
-  const [isMarkdown, setIsMarkdown] = useSetting(settingsAtom, 'isMarkdown');
-  const [hideActivity, setHideActivity] = useSetting(settingsAtom, 'hideActivity');
+  const [enterForNewline, setEnterForNewline] = useSetting('enterForNewline');
+  const [isMarkdown, setIsMarkdown] = useSetting('isMarkdown');
+  const [hideActivity, setHideActivity] = useSetting('hideActivity');
 
   return (
     <Box direction="Column" gap="100">
@@ -848,7 +885,7 @@ function Editor() {
 
 function SelectMessageLayout() {
   const [menuCords, setMenuCords] = useState<RectCords>();
-  const [messageLayout, setMessageLayout] = useSetting(settingsAtom, 'messageLayout');
+  const [messageLayout, setMessageLayout] = useSetting('messageLayout');
   const messageLayoutItems = useMessageLayoutItems();
 
   const handleMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
@@ -917,7 +954,7 @@ function SelectMessageLayout() {
 
 function SelectMessageSpacing() {
   const [menuCords, setMenuCords] = useState<RectCords>();
-  const [messageSpacing, setMessageSpacing] = useSetting(settingsAtom, 'messageSpacing');
+  const [messageSpacing, setMessageSpacing] = useSetting('messageSpacing');
   const messageSpacingItems = useMessageSpacingItems();
 
   const handleMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
@@ -986,24 +1023,13 @@ function SelectMessageSpacing() {
 
 function Messages() {
   const { t } = useTranslation();
-  const [messageLayout, setMessageLayout] = useSetting(settingsAtom, 'messageLayout');
-  const [messageSpacing, setMessageSpacing] = useSetting(settingsAtom, 'messageSpacing');
-  const [legacyUsernameColor, setLegacyUsernameColor] = useSetting(
-    settingsAtom,
-    'legacyUsernameColor'
-  );
-  const [hideMembershipEvents, setHideMembershipEvents] = useSetting(
-    settingsAtom,
-    'hideMembershipEvents'
-  );
-  const [hideNickAvatarEvents, setHideNickAvatarEvents] = useSetting(
-    settingsAtom,
-    'hideNickAvatarEvents'
-  );
-  const [mediaAutoLoad, setMediaAutoLoad] = useSetting(settingsAtom, 'mediaAutoLoad');
-  const [urlPreview, setUrlPreview] = useSetting(settingsAtom, 'urlPreview');
-  const [encUrlPreview, setEncUrlPreview] = useSetting(settingsAtom, 'encUrlPreview');
-  const [showHiddenEvents, setShowHiddenEvents] = useSetting(settingsAtom, 'showHiddenEvents');
+  const [messageLayout] = useSetting('messageLayout');
+  const [bubbleOwnRight, setBubbleOwnRight] = useSetting('bubbleOwnRight');
+  const [legacyUsernameColor, setLegacyUsernameColor] = useSetting('legacyUsernameColor');
+  const [mediaAutoLoad, setMediaAutoLoad] = useSetting('mediaAutoLoad');
+  const [urlPreview, setUrlPreview] = useSetting('urlPreview');
+  const [encUrlPreview, setEncUrlPreview] = useSetting('encUrlPreview');
+  const [showHiddenEvents, setShowHiddenEvents] = useSetting('showHiddenEvents');
 
   return (
     <Box direction="Column" gap="100">
@@ -1011,6 +1037,21 @@ function Messages() {
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile title={t('features:settings.general.message_layout')} after={<SelectMessageLayout />} />
       </SequenceCard>
+      {messageLayout === MessageLayout.Bubble && (
+        <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
+          <SettingTile
+            title={t('features:settings.general.align_own_messages_right')}
+            description={t('features:settings.general.show_your_own_messages_on_the_right')}
+            after={
+              <Switch
+                variant="Primary"
+                value={bubbleOwnRight === true}
+                onChange={setBubbleOwnRight}
+              />
+            }
+          />
+        </SequenceCard>
+      )}
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile title={t('features:settings.general.message_spacing')} after={<SelectMessageSpacing />} />
       </SequenceCard>
@@ -1022,30 +1063,6 @@ function Messages() {
               variant="Primary"
               value={legacyUsernameColor}
               onChange={setLegacyUsernameColor}
-            />
-          }
-        />
-      </SequenceCard>
-      <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-        <SettingTile
-          title={t('features:settings.general.hide_membership_change')}
-          after={
-            <Switch
-              variant="Primary"
-              value={hideMembershipEvents}
-              onChange={setHideMembershipEvents}
-            />
-          }
-        />
-      </SequenceCard>
-      <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-        <SettingTile
-          title={t('features:settings.general.hide_profile_change')}
-          after={
-            <Switch
-              variant="Primary"
-              value={hideNickAvatarEvents}
-              onChange={setHideNickAvatarEvents}
             />
           }
         />
@@ -1130,6 +1147,7 @@ export function General({ requestClose }: GeneralProps) {
               <Language />
               <Appearance />
               <DateAndTime />
+              <RoomList />
               <Editor />
               <Messages />
             </Box>

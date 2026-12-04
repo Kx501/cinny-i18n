@@ -1,4 +1,5 @@
 {
+	"loading_configurations": "Konfigurationen werden geladen",
 	"auth": {
 		"cinny": "Cinny",
 		"homeserver": "Homeserver",
@@ -78,11 +79,15 @@
 		}
 	},
 	"client": {
+		"new_messages_one": "Neue Nachricht",
+		"new_messages_other": "{{count}} neue Nachrichten",
+		"unread_notifications": "Du hast ungelesene Benachrichtigungen in Cinny.",
 		"welcome_to_cinny": "Willkommen bei Cinny",
 		"yet_another_matrix_client": "Noch ein Matrix-Client.",
 		"source_code": "Quellcode",
 		"support": "Support",
-		"connecting_to_server": "Verbinde mit Server",
+		"looking_for_server": "Suche nach Server...",
+
 		"unable_to_connect_to_the_homeserver": "Verbindung zum Homeserver nicht moeglich. Der Homeserver oder Ihre Internetverbindung ist moeglicherweise ausgefallen.",
 		"retry": "Wiederholen",
 		"continue": "Weiter",
@@ -91,9 +96,11 @@
 		"invitation": "Einladung",
 		"failed_to_load": "Laden fehlgeschlagen. {{message}}",
 		"failed_to_start": "Starten fehlgeschlagen. {{message}}",
-		"new_inbox_notification_from": "Neue Benachrichtigung im Posteingang von {{Benutzername}}",
+
 		"connecting": "Verbinde...",
 		"connection_lost_reconnecting": "Verbindung verloren! Verbinde neu...",
+		"reconnect_after_one": "Erneuter Verbindungsversuch in {{count}} Sekunde...",
+		"reconnect_after_other": "Erneuter Verbindungsversuch in {{count}} Sekunden...",
 		"connection_lost": "Verbindung verloren!",
 		"unknown": "Unbekannt",
 		"home": {
@@ -216,6 +223,8 @@
 			"create_space": "Raum erstellen",
 			"inbox": "Posteingang",
 			"add_space": "Raum hinzufügen",
+			"user_menu": "Benutzermenü",
+			"manage_accounts": "Konten verwalten",
 			"user_settings": "Benutzereinstellungen",
 			"unverified_device": "Nicht verifiziertes Gerät",
 			"unverified_devices": "Nicht verifizierte Geräte",

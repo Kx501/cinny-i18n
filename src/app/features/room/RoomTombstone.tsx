@@ -1,35 +1,61 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Button, Spinner, Text, color } from 'folds';
-
+import { postJoin, PostJoinOK } from 'neurone/lib/api/matrix/client/v3/join';
+import { parseMatrixResp, printMatrixError } from 'neurone/lib/matrix-request';
 import * as css from './RoomTombstone.css';
-import { useMatrixClient } from '../../hooks/useMatrixClient';
 import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
-import { Membership } from '../../../types/matrix/room';
+import { StateEventType } from '../../../types/matrix/room';
 import { RoomInputPlaceholder } from './RoomInputPlaceholder';
 import { useRoomNavigate } from '../../hooks/useRoomNavigate';
-import { getViaServers } from '../../plugins/via-servers';
+import { useClient } from '../../hooks/useClient';
+import { useRoomStateEvent } from '../../hooks/storage/useRoomStateEvent';
+import { useAllJoinedRoomsSet } from '../../hooks/useAllJoinedRoomsSet';
+import { getMxIdServer } from '../../utils/matrix';
 
-type RoomTombstoneProps = { roomId: string; body?: string; replacementRoomId: string };
-export function RoomTombstone({ roomId, body, replacementRoomId }: RoomTombstoneProps) {
+type RoomTombstoneProps = { roomId: string; replacementRoomId: string };
+export function RoomTombstone({ roomId, replacementRoomId }: RoomTombstoneProps) {
   const { t } = useTranslation();
-  const mx = useMatrixClient();
+  const ct = useClient();
   const { navigateRoom } = useRoomNavigate();
+  const joinedRooms = useAllJoinedRoomsSet();
+  const tombstoneEventResult = useRoomStateEvent(roomId, StateEventType.RoomTombstone, '');
+  const tombstoneEvent = tombstoneEventResult.value;
+  const { content } = tombstoneEvent?.event ?? {};
+  const body =
+    content && 'body' in content && typeof content.body === 'string'
+      ? content.body.trim()
+      : undefined;
 
-  const [joinState, handleJoin] = useAsyncCallback(
-    useCallback(() => {
-      const currentRoom = mx.getRoom(roomId);
-      const via = currentRoom ? getViaServers(currentRoom) : [];
-      return mx.joinRoom(replacementRoomId, {
-        viaServers: via,
-      });
-    }, [mx, roomId, replacementRoomId])
+  const [joinState, handleJoin] = useAsyncCallback<string, Error, []>(
+    useCallback(async () => {
+      const sender = tombstoneEvent?.event.sender;
+      const senderServer = sender ? getMxIdServer(sender) : undefined;
+      const via = senderServer ? [senderServer] : undefined;
+      const response = await ct.requestAuthJSON(
+        postJoin({
+          pathParams: { roomIdOrAlias: replacementRoomId },
+          searchParams: { server_name: via, via },
+        })
+      );
+      const [err, result] = await parseMatrixResp<PostJoinOK>(response);
+      if (err) throw new Error(printMatrixError(err));
+      return result.room_id;
+    }, [ct, replacementRoomId, tombstoneEvent])
   );
-  const replacementRoom = mx.getRoom(replacementRoomId);
 
   const handleOpen = () => {
-    if (replacementRoom) navigateRoom(replacementRoom.roomId);
-    if (joinState.status === AsyncStatus.Success) navigateRoom(joinState.data.roomId);
+    if (joinedRooms.has(replacementRoomId)) navigateRoom(replacementRoomId);
+    if (joinState.status === AsyncStatus.Success) navigateRoom(joinState.data);
   };
 
   return (
@@ -38,13 +64,12 @@ export function RoomTombstone({ roomId, body, replacementRoomId }: RoomTombstone
         <Text size="T400">{body || t('features:room.this_room_has_been_replaced')}</Text>
         {joinState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {(joinState.error as any)?.message ?? t('features:room.failed_to_join_replacement_room')}
+            {joinState.error.message ?? t('features:room.failed_to_join_replacement_room')}
           </Text>
         )}
       </Box>
       <Box shrink="No">
-        {replacementRoom?.getMyMembership() === Membership.Join ||
-          joinState.status === AsyncStatus.Success ? (
+        {joinedRooms.has(replacementRoomId) || joinState.status === AsyncStatus.Success ? (
           <Button onClick={handleOpen} size="300" variant="Success" fill="Solid" radii="300">
             <Text size="B300">{t('features:room.open_new_room')}</Text>
           </Button>

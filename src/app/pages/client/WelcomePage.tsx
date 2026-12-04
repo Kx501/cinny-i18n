@@ -1,3 +1,12 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React from 'react';
 import { Box, Button, Icon, Icons, Text, config, toRem } from 'folds';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +26,14 @@ export function WelcomePage() {
       >
         <PageHeroSection>
           <PageHero
-            icon={<img width="70" height="70" src={CinnySVG} alt="Cinny Logo" />}
+            icon={
+              <img
+                width="70"
+                height="70"
+                src={CinnySVG}
+                alt={t('pages:client.cinny_logo')}
+              />
+            }
             title={t('pages:client.welcome_to_cinny')}
             subTitle={
               <span>

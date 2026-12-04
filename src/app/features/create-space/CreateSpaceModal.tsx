@@ -1,4 +1,14 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   config,
@@ -14,7 +24,6 @@ import {
   Text,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
-import { useAllJoinedRoomsSet, useGetRoom } from '../../hooks/useGetRoom';
 import { SpaceProvider } from '../../hooks/useSpace';
 import { CreateSpaceForm } from './CreateSpace';
 import {
@@ -28,15 +37,12 @@ type CreateSpaceModalProps = {
   state: CreateSpaceModalState;
 };
 function CreateSpaceModal({ state }: CreateSpaceModalProps) {
+  const { t } = useTranslation();
   const { spaceId } = state;
   const closeDialog = useCloseCreateSpaceModal();
 
-  const allJoinedRooms = useAllJoinedRoomsSet();
-  const getRoom = useGetRoom(allJoinedRooms);
-  const space = spaceId ? getRoom(spaceId) : undefined;
-
   return (
-    <SpaceProvider value={space ?? null}>
+    <SpaceProvider value={spaceId ?? null}>
       <Overlay open backdrop={<OverlayBackdrop />}>
         <OverlayCenter>
           <FocusTrap
@@ -58,7 +64,7 @@ function CreateSpaceModal({ state }: CreateSpaceModalProps) {
                   }}
                 >
                   <Box grow="Yes">
-                    <Text size="H4">New Space</Text>
+                    <Text size="H4">{t('features:create-space.new_space')}</Text>
                   </Box>
                   <Box shrink="No">
                     <IconButton size="300" radii="300" onClick={closeDialog}>
@@ -75,7 +81,7 @@ function CreateSpaceModal({ state }: CreateSpaceModalProps) {
                     direction="Column"
                     gap="500"
                   >
-                    <CreateSpaceForm space={space} onCreate={closeDialog} />
+                    <CreateSpaceForm spaceId={spaceId} onCreate={closeDialog} />
                   </Box>
                 </Scroll>
               </Box>

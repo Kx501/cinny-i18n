@@ -1,4 +1,15 @@
 {
+	"backup_cannot_be_verified": "Cannot start key backup because the backup could not be verified.",
+	"setup_progress": "Setup progress",
+	"setting_up_cross_signing": "Setting up cross-signing",
+	"securing_master_signing_key": "Securing your master signing key",
+	"securing_self_signing_key": "Securing your self signing key",
+	"securing_user_signing_key": "Securing your user signing key",
+	"verifying_this_device": "Verifying this device",
+	"creating_your_secure_backup": "Creating your secure backup",
+	"securing_your_backup_key": "Securing your backup key",
+	"saving_your_recovery_key_information": "Saving your recovery key information",
+	"setting_up_your_recovery_key": "Setting up your recovery key",
 	"logout": "Logout",
 	"unverified_device": "Unverified Device",
 	"verify_your_device_before": "Verify your device before logging out to save your encrypted messages.",
@@ -19,6 +30,17 @@
 	"passphrase_optional": "Passphrase (Optional)",
 	"continue": "Continue",
 	"authentication_steps_to_perform": "Authentication steps to perform this action are not supported by client.",
+	"authentication": "Authentication",
+	"choose_an_authentication_method": "Choose an authentication method to perform this action.",
+	"continue_with_password": "Continue with Password",
+	"continue_with_sso": "Continue with SSO",
+	"downloading": "Downloading",
+	"no_key_backup_has_been_configured": "No key backup has been configured.",
+	"sticker": "Sticker",
+	"image": "Image",
+	"video": "Video",
+	"audio": "Audio",
+	"file": "File",
 	"store_the_recovery_key": "Store the Recovery Key in a safe place for future use, as you will need it to verify your identity if you do not have access to other devices.",
 	"hide": "Hide",
 	"show": "Show",
@@ -52,7 +74,7 @@
 	"open_file": "Open File",
 	"open_pdf": "Open PDF",
 	"retry_download": "Retry Download",
-	"no_backup_present_on_server": "No backup present on server!",
+
 	"backup_details": "Backup Details",
 	"version": "Version",
 	"keys": "Keys",
@@ -107,8 +129,10 @@
 		"kick": "Kick",
 		"ban": "Ban",
 		"self_demotion": "Self Demotion",
+		"you_are_about_to_demote_yourself": "You are about to demote yourself! You will not be able to regain this power yourself. Are you sure?",
 		"demote": "Demote",
 		"shared_power": "Shared Power",
+		"you_are_promoting_the_user_to_have": "You are promoting the user to have the same power as yourself! You will not be able to change their power afterward. Are you sure?",
 		"promote": "Promote",
 		"manage_powers": "Manage Powers",
 		"message": "Message",
@@ -117,6 +141,8 @@
 		"spaces": "Spaces",
 		"rooms": "Rooms",
 		"direct_messages": "Direct Messages",
+		"activity": "Activity",
+		"local_time": "local time",
 		"blocked_user": "Blocked User",
 		"blocked_user_description": "You do not receive any messages or invites from this user.",
 		"kicked_by": "Kicked by",
@@ -130,8 +156,7 @@
 		"created_by_": "Created by ",
 		"on_": "on ",
 		"invite_member": "Invite Member",
-		"open_old_room": "Open Old Room",
-		"join_old_room": "Join Old Room"
+		"open_old_room": "Open Old Room"
 	},
 	"invite-user-prompt": {
 		"invite_user": "Invite User",
@@ -172,6 +197,9 @@
 	},
 	"image-pack-view": {
 		"emojis_stickers": "Emojis & Stickers",
+		"undo": "Undo",
+		"shortcode": "Shortcode:",
+		"body": "Body:",
 		"failed_to_apply_changes": "Failed to apply changes! Please try again.",
 		"changes_saved": "Changes saved! Apply when ready.",
 		"reset": "Reset",
@@ -195,6 +223,10 @@
 		"both": "Both",
 		"sticker": "Sticker",
 		"emoji": "Emoji"
+	},
+	"encrypted-event": {
+		"decrypt_message_event_to_view": "Decrypt message event to view.",
+		"waiting_for_message_to_be_decrypted": "Waiting for message to be decrypted..."
 	},
 	"room-card": {
 		"cancel": "Cancel",
@@ -234,7 +266,17 @@
 		}
 	},
 	"message": {
+		"open_location": "Open Location",
+		"sent_event": "Sent <event/> event",
+		"and": "and",
+		"others_count_one": "{{count}} other",
+		"others_count_other": "{{count}} others",
+		"_reacted_with_": " reacted with ",
+		"reacting_with_": "Reacting with ",
+		"toggle_wrap": "Toggle Wrap",
+		"click_to_see_image": "Click to see image",
 		"content": {
+			"thumbnail": "Thumbnail",
 			"this_message_has_been_deleted": "This message has been deleted",
 			"this_message_has_been_deleted_reason": "This message has been deleted. {{reason}}",
 			"unsupported_message": "Unsupported message",
@@ -272,7 +314,11 @@
 		"copy_all": "Copy All"
 	},
 	"splash-screen": {
-		"cinny": "Cinny"
+		"cinny": "Cinny",
+		"cinny_logo": "Cinny logo"
+	},
+	"auth-layout": {
+		"cinny_logo": "Cinny logo"
 	},
 	"leave-space-prompt": {
 		"leave_space": "Leave Space",
@@ -300,6 +346,8 @@
 	},
 	"info-card": {},
 	"image-viewer": {
+		"zoom_out": "Zoom Out",
+		"zoom_in": "Zoom In",
 		"download": "Download"
 	},
 	"image-editor": {
@@ -318,7 +366,10 @@
 	},
 	"editor": {
 		"autocomplete": {
-			"unknown_room": "Unknown Room"
+			"unknown_room": "Unknown Room",
+			"emojis": "Emojis",
+			"rooms": "Rooms",
+			"mentions": "Mentions"
 		},
 		"heading_1": "Heading 1",
 		"heading_2": "Heading 2",
@@ -340,6 +391,7 @@
 		"send_a_message": "Send a message..."
 	},
 	"pdf-viewer": {
+		"page_number": "Page Number",
 		"zoom_out": "Zoom Out",
 		"zoom_in": "Zoom In",
 		"download": "Download",
@@ -350,6 +402,11 @@
 		"jump_to_page": "Jump To Page"
 	},
 	"uia-stages": {
+		"reset_encryption_identity": "Reset encryption identity",
+		"reset_encryption_identity_description": "To reset your end-to-end encryption cross-signing identity, you need to approve this request from your account dashboard.",
+		"open_account_dashboard_and_approve": "Open your account dashboard and approve the request.",
+		"return_and_continue": "Return here after approving and Continue.",
+		"open_account_dashboard": "Open account dashboard",
 		"invalid_data": "Invalid Data",
 		"no_valid_data_found": "No valid data found to proceed with ReCAPTCHA.",
 		"cancel": "Cancel",

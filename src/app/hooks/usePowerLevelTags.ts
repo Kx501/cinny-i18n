@@ -1,9 +1,20 @@
-import { Room } from 'matrix-js-sdk';
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
+import { createContext, useContext, useMemo } from 'react';
+import { PendingObservableResult } from 'neurone/lib/utils/observable';
 import { IPowerLevels } from './usePowerLevels';
-import { useStateEvent } from './useStateEvent';
-import { MemberPowerTag, StateEvent } from '../../types/matrix/room';
+import { MemberPowerTag, StateEventType } from '../../types/matrix/room';
+import { getJoinRoomStateId, JoinRoomStateObject } from '../../client/storage/collections';
+import { useClient } from './useClient';
+import { useObservableValuePromise } from './useObservableValue';
 
 export type PowerLevelTags = Record<number, MemberPowerTag>;
 
@@ -88,12 +99,39 @@ const generateFallbackTag = (powerLevelTags: PowerLevelTags, power: number, t: (
   };
 };
 
-export const usePowerLevelTags = (room: Room, powerLevels: IPowerLevels): PowerLevelTags => {
-  const tagsEvent = useStateEvent(room, StateEvent.PowerLevelTags);
-  const { t } = useTranslation();
+export function usePowerLevelTagsState(
+  roomId: string
+): PendingObservableResult<JoinRoomStateObject | undefined> {
+  const ct = useClient();
 
+  const eventObservablePromise = useMemo(
+    () =>
+      ct.storage.joinRoomState.observableRead.get(
+        getJoinRoomStateId(roomId, StateEventType.PowerLevelTags, '')
+      ),
+    [ct, roomId]
+  );
+
+  return useObservableValuePromise(eventObservablePromise);
+}
+
+const PowerLevelTagsContext = createContext<PowerLevelTags | null>(null);
+
+export const PowerLevelTagsContextProvider = PowerLevelTagsContext.Provider;
+
+export const usePowerLevelTagsContext = (): PowerLevelTags => {
+  const tags = useContext(PowerLevelTagsContext);
+  if (!tags) throw new Error('PowerLevelTagsContext is not initialized!');
+  return tags;
+};
+
+export const usePowerLevelTags = (
+  powerLevels: IPowerLevels,
+  eventObj: JoinRoomStateObject | undefined
+): PowerLevelTags => {
+  const { t } = useTranslation();
   const powerLevelTags: PowerLevelTags = useMemo(() => {
-    const content = tagsEvent?.getContent<PowerLevelTags>();
+    const { content } = eventObj?.event ?? {};
     const powerToTags: PowerLevelTags = { ...content };
     const defaultTags = getDefaultTags(t);
 
@@ -105,7 +143,7 @@ export const usePowerLevelTags = (room: Room, powerLevels: IPowerLevels): PowerL
     });
 
     return powerToTags;
-  }, [powerLevels, tagsEvent, t]);
+  }, [powerLevels, eventObj, t]);
 
   return powerLevelTags;
 };

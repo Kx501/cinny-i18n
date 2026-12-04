@@ -39,26 +39,11 @@
 	"small": "Small",
 	"normal": "Normal",
 	"large": "Large",
-	"broken_membership_event": "Broken membership event",
-	"_accepted_": " accepted ",
-	"_invited_": " invited ",
-	"s_join_request_": "'s join request ",
-	"_request_to_join_room_": " request to join room ",
-	"_joined_the_room_": " joined the room",
-	"_rejected_the_invitation_": " rejected the invitation ",
-	"_rejected_": " rejected ",
-	"_revoked_joined_request_": " revoked joined request ",
-	"_revoked_": " revoked ",
-	"s_invite_": "'s invite ",
-	"_unbanned_": " unbanned ",
-	"_left_the_room_": " left the room ",
-	"_kicked_": " kicked ",
-	"_banned_": " banned ",
-	"_changed_display_name_to_": " changed display name to ",
-	"_removed_their_display_name_": " removed their display name ",
-	"_changed_their_avatar_": " changed their avatar",
-	"_removed_their_avatar_": " removed their avatar ",
-	"membership_event_with_no_changes": "Membership event with no changes",
+
+
+
+
+
 	"goku": "Goku",
 	"manager": "Manager",
 	"founder": "Founder",

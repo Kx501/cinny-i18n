@@ -1,48 +1,59 @@
-import { RoomMember } from 'matrix-js-sdk';
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { JoinRoomMemberObject } from '../../client/storage/collections';
+import { GetRoomMemberNameCallback } from './useRoomMembers';
 
-export const MemberSort = {
-  Ascending: (a: RoomMember, b: RoomMember) =>
-    a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1,
-  Descending: (a: RoomMember, b: RoomMember) =>
-    a.name.toLowerCase() > b.name.toLowerCase() ? -1 : 1,
-  NewestFirst: (a: RoomMember, b: RoomMember) =>
-    (b.events.member?.getTs() ?? 0) - (a.events.member?.getTs() ?? 0),
-  Oldest: (a: RoomMember, b: RoomMember) =>
-    (a.events.member?.getTs() ?? 0) - (b.events.member?.getTs() ?? 0),
-};
+export const getMemberSort = (getName: GetRoomMemberNameCallback) => ({
+  Ascending: (a: JoinRoomMemberObject, b: JoinRoomMemberObject) =>
+    getName(a.userId).toLowerCase() < getName(b.userId).toLowerCase() ? -1 : 1,
+  Descending: (a: JoinRoomMemberObject, b: JoinRoomMemberObject) =>
+    getName(a.userId).toLowerCase() > getName(b.userId).toLowerCase() ? -1 : 1,
+  NewestFirst: (a: JoinRoomMemberObject, b: JoinRoomMemberObject) =>
+    b.event.origin_server_ts - a.event.origin_server_ts,
+  Oldest: (a: JoinRoomMemberObject, b: JoinRoomMemberObject) =>
+    a.event.origin_server_ts - b.event.origin_server_ts,
+});
 
-export type MemberSortFn = (a: RoomMember, b: RoomMember) => number;
+export type MemberSortFn = (a: JoinRoomMemberObject, b: JoinRoomMemberObject) => number;
 
 export type MemberSortItem = {
   name: string;
   sortFn: MemberSortFn;
 };
 
-export const useMemberSortMenu = (): MemberSortItem[] => {
+export const useMemberSortMenu = (getName: GetRoomMemberNameCallback): MemberSortItem[] => {
   const { t } = useTranslation();
+  const sortFun = useMemo(() => getMemberSort(getName), [getName]);
 
   return useMemo(
     () => [
       {
         name: t('hooks:a_to_z'),
-        sortFn: MemberSort.Ascending,
+        sortFn: sortFun.Ascending,
       },
       {
         name: t('hooks:z_to_a'),
-        sortFn: MemberSort.Descending,
+        sortFn: sortFun.Descending,
       },
       {
         name: t('hooks:newest'),
-        sortFn: MemberSort.NewestFirst,
+        sortFn: sortFun.NewestFirst,
       },
       {
         name: t('hooks:oldest'),
-        sortFn: MemberSort.Oldest,
+        sortFn: sortFun.Oldest,
       },
     ],
-    [t]
+    [sortFun, t]
   );
 };
 
@@ -52,20 +63,20 @@ export const useMemberSort = (index: number, memberSort: MemberSortItem[]): Memb
 };
 
 export const useMemberPowerSort = (
-  creators: Set<string>,
+  creators: Set<string> | undefined,
   getPowerLevel: (userId: string) => number
 ): MemberSortFn => {
   const sort: MemberSortFn = useCallback(
     (a, b) => {
-      if (creators.has(a.userId) && creators.has(b.userId)) {
+      if (creators?.has(a.userId) && creators?.has(b.userId)) {
         return 0;
       }
-      if (creators.has(a.userId)) return -1;
-      if (creators.has(b.userId)) return 1;
+      if (creators?.has(a.userId)) return -1;
+      if (creators?.has(b.userId)) return 1;
 
       return getPowerLevel(b.userId) - getPowerLevel(a.userId);
     },
-    [creators]
+    [creators, getPowerLevel]
   );
 
   return sort;

@@ -1,11 +1,20 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React from 'react';
 import { Box, IconButton, Text, Icon, Icons, Scroll, Chip } from 'folds';
 import { useTranslation } from 'react-i18next';
 import { PackAddress } from '../../plugins/custom-emoji';
 import { Page, PageHeader, PageContent } from '../page';
-import { useMatrixClient } from '../../hooks/useMatrixClient';
 import { RoomImagePack } from './RoomImagePack';
 import { UserImagePack } from './UserImagePack';
+import { useClient } from '../../hooks/useClient';
 
 type ImagePackViewProps = {
   address: PackAddress | undefined;
@@ -13,8 +22,7 @@ type ImagePackViewProps = {
 };
 export function ImagePackView({ address, requestClose }: ImagePackViewProps) {
   const { t } = useTranslation();
-  const mx = useMatrixClient();
-  const room = address && mx.getRoom(address.roomId);
+  const ct = useClient();
 
   return (
     <Page>
@@ -40,8 +48,8 @@ export function ImagePackView({ address, requestClose }: ImagePackViewProps) {
       <Box grow="Yes">
         <Scroll hideTrack visibility="Hover">
           <PageContent>
-            {room && address ? (
-              <RoomImagePack room={room} stateKey={address.stateKey} />
+            {address && ct.rooms.join.read.includes(address.roomId) ? (
+              <RoomImagePack roomId={address.roomId} stateKey={address.stateKey} />
             ) : (
               <UserImagePack />
             )}

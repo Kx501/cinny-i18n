@@ -1,7 +1,7 @@
 # Cinny-i18n
 <p>
-    <a href="https://github.com/ajbura/cinny/releases">
-        <img alt="GitHub release downloads" src="https://img.shields.io/github/downloads/ajbura/cinny/total?logo=github&style=social"></a>
+    <a href="https://github.com/cinnyapp/cinny/releases">
+        <img alt="GitHub release downloads" src="https://img.shields.io/github/downloads/cinnyapp/cinny/total?logo=github&style=social"></a>
     <a href="https://hub.docker.com/r/ajbura/cinny">
         <img alt="DockerHub downloads" src="https://img.shields.io/docker/pulls/ajbura/cinny?logo=docker&style=social"></a>
     <a href="https://fosstodon.org/@cinnyapp">
@@ -34,13 +34,6 @@ This fork includes enhanced internationalization support with the following lang
 - **German (de-DE)**: Complete - Machine translated
 
 **Note**: Chinese and German translations are primarily machine-translated using AI tools. Some translations may need further refinement based on user feedback. Exception and error messages are not translated and remain in English.
-
-> [!IMPORTANT] 
-We are currently in the process of [replacing] the matrix-js-sdk with our
-own SDK. As a result, we will not be accepting any pull requests until
-further notice. Thank you for your understanding.
-
-[replacing]: https://github.com/cinnyapp/cinny/issues/257#issuecomment-3714406704
 
 <img align="center" src="https://raw.githubusercontent.com/cinnyapp/cinny-site/main/assets/preview2-light.png" height="380">
 

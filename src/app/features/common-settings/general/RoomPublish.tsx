@@ -1,44 +1,48 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, color, Spinner, Switch, Text } from 'folds';
-import { JoinRule, MatrixError } from 'matrix-js-sdk';
-import { RoomJoinRulesEventContent } from 'matrix-js-sdk/lib/types';
 import { SequenceCard } from '../../../components/sequence-card';
 import { SequenceCardStyle } from '../../room-settings/styles.css';
 import { SettingTile } from '../../../components/setting-tile';
 import { useRoom } from '../../../hooks/useRoom';
 import { useRoomDirectoryVisibility } from '../../../hooks/useRoomDirectoryVisibility';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
-import { StateEvent } from '../../../../types/matrix/room';
-import { useMatrixClient } from '../../../hooks/useMatrixClient';
-import { useStateEvent } from '../../../hooks/useStateEvent';
-import { ExtendedJoinRules } from '../../../components/JoinRulesSwitcher';
+import { JoinRule, StateEventType } from '../../../../types/matrix/room';
 import { RoomPermissionsAPI } from '../../../hooks/useRoomPermissions';
+import { useClient } from '../../../hooks/useClient';
+import { useObservableValue } from '../../../hooks/useObservableValue';
 
 type RoomPublishProps = {
   permissions: RoomPermissionsAPI;
 };
 export function RoomPublish({ permissions }: RoomPublishProps) {
   const { t } = useTranslation();
-  const mx = useMatrixClient();
-  const room = useRoom();
+  const ct = useClient();
+  const roomId = useRoom();
 
   const canEditCanonical = permissions.stateEvent(
-    StateEvent.RoomCanonicalAlias,
-    mx.getSafeUserId()
+    StateEventType.RoomCanonicalAlias,
+    ct.session.userId
   );
-  const joinRuleEvent = useStateEvent(room, StateEvent.RoomJoinRules);
-  const content = joinRuleEvent?.getContent<RoomJoinRulesEventContent>();
-  const rule: ExtendedJoinRules = (content?.join_rule as ExtendedJoinRules) ?? JoinRule.Invite;
+  const roomToJoinRule = useObservableValue(ct.roomToJoinRule);
+  const rule: JoinRule = roomToJoinRule.get(roomId) ?? 'invite';
 
-  const { visibilityState, setVisibility } = useRoomDirectoryVisibility(room.roomId);
+  const { visibilityState, setVisibility } = useRoomDirectoryVisibility(roomId);
 
   const [toggleState, toggleVisibility] = useAsyncCallback(setVisibility);
 
   const loading =
     visibilityState.status === AsyncStatus.Loading || toggleState.status === AsyncStatus.Loading;
-  const validRule =
-    rule === JoinRule.Public || rule === JoinRule.Knock || rule === 'knock_restricted';
+  const validRule = rule === 'public' || rule === 'knock' || rule === 'knock_restricted';
 
   return (
     <SequenceCard
@@ -50,7 +54,7 @@ export function RoomPublish({ permissions }: RoomPublishProps) {
       <SettingTile
         title={t('features:common-settings.general.publish_to_directory')}
         description={
-          room.isSpaceRoom()
+          ct.spaceRooms.read.has(roomId)
             ? t('features:common-settings.general.list_the_space_in_the_public')
             : t('features:common-settings.general.list_the_room_in_the_public')
         }
@@ -69,13 +73,15 @@ export function RoomPublish({ permissions }: RoomPublishProps) {
       >
         {visibilityState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {(visibilityState.error as MatrixError).message}
+            {visibilityState.error instanceof Error
+              ? visibilityState.error.message
+              : 'Unknown Error'}
           </Text>
         )}
 
         {toggleState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {(toggleState.error as MatrixError).message}
+            {toggleState.error instanceof Error ? toggleState.error.message : 'Unknown Error'}
           </Text>
         )}
       </SettingTile>

@@ -1,6 +1,15 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import { ReactNode } from 'react';
 import { RoomToParents } from '../../types/matrix/room';
-import { useMatrixClient } from '../hooks/useMatrixClient';
+import { useClient } from '../hooks/useClient';
 import { allRoomsAtom } from '../state/room-list/roomList';
 import { useChildDirectScopeFactory, useSpaceChildren } from '../state/hooks/roomList';
 
@@ -16,12 +25,12 @@ export function SpaceChildDirectsProvider({
   mDirects,
   children,
 }: SpaceChildDirectsProviderProps) {
-  const mx = useMatrixClient();
+  const ct = useClient();
 
   const childDirects = useSpaceChildren(
     allRoomsAtom,
     spaceId,
-    useChildDirectScopeFactory(mx, mDirects, roomToParents)
+    useChildDirectScopeFactory(ct, mDirects, roomToParents)
   );
 
   return children(childDirects);

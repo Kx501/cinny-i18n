@@ -1,10 +1,20 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React, { useEffect, useCallback, FormEventHandler } from 'react';
 import { Dialog, Text, Box, Button, config, Input, color, Spinner } from 'folds';
-import { AuthType, MatrixError } from 'matrix-js-sdk';
 import { useTranslation } from 'react-i18next';
+import { printMatrixError } from 'neurone/lib/matrix-request';
 import { StageComponentProps } from './types';
 import { AsyncState, AsyncStatus } from '../../hooks/useAsyncCallback';
-import { RequestEmailTokenCallback, RequestEmailTokenResponse } from '../../hooks/types';
+import { RequestEmailTokenCallback, RequestEmailTokenResult } from '../../hooks/types';
+import { AuthType } from '../../utils/matrix-uia';
 
 function EmailErrorDialog({
   title,
@@ -79,11 +89,15 @@ export function EmailStageDialog({
 }: StageComponentProps & {
   email?: string;
   clientSecret: string;
-  emailTokenState: AsyncState<RequestEmailTokenResponse, MatrixError>;
+  emailTokenState: AsyncState<RequestEmailTokenResult, Error>;
   requestEmailToken: RequestEmailTokenCallback;
 }) {
   const { t } = useTranslation();
   const { errorCode, error, session } = stageData;
+  const [matrixError, result] =
+    emailTokenState.status === AsyncStatus.Success ? emailTokenState.data : [];
+  const requestError =
+    emailTokenState.status === AsyncStatus.Error ? emailTokenState.error : undefined;
 
   const handleSubmit = useCallback(
     (sessionId: string) => {
@@ -123,34 +137,41 @@ export function EmailStageDialog({
     );
   }
 
-  if (emailTokenState.status === AsyncStatus.Error) {
+  if (requestError) {
     return (
       <EmailErrorDialog
-        title={emailTokenState.error.errcode ?? t('components:uia-stages.verify_email')}
-        message={
-          emailTokenState.error?.data?.error ??
-          emailTokenState.error.message ??
-          t('components:uia-stages.failed_to_send_verification_email')
-        }
+        title={requestError.name || t('components:uia-stages.verify_email')}
+        message={requestError.message || t('components:uia-stages.failed_to_send_verification_email')}
         onRetry={handleEmailSubmit}
         onCancel={onCancel}
       />
     );
   }
 
-  if (emailTokenState.status === AsyncStatus.Success) {
+  if (matrixError) {
+    return (
+      <EmailErrorDialog
+        title={matrixError.data.errcode ?? t('components:uia-stages.verify_email')}
+        message={printMatrixError(matrixError)}
+        onRetry={handleEmailSubmit}
+        onCancel={onCancel}
+      />
+    );
+  }
+
+  if (result) {
     return (
       <Dialog>
         <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
           <Box direction="Column" gap="100">
             <Text size="H4">{t('components:uia-stages.verification_request_sent')}</Text>
-            <Text>{t('components:uia-stages.please_check_your_email')} "${emailTokenState.data.email}" {t('components:uia-stages.and_validate_before_continuing_further')}</Text>
+            <Text>{t('components:uia-stages.please_check_your_email')} "{result.email}" {t('components:uia-stages.and_validate_before_continuing_further')}</Text>
 
             {errorCode && (
               <Text style={{ color: color.Critical.Main }}>{`${errorCode}: ${error}`}</Text>
             )}
           </Box>
-          <Button variant="Primary" onClick={() => handleSubmit(emailTokenState.data.result.sid)}>
+          <Button variant="Primary" onClick={() => handleSubmit(result.result.sid)}>
             <Text as="span" size="B400">
               {t('components:uia-stages.continue')}
             </Text>

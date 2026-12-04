@@ -1,4 +1,15 @@
 {
+	"backup_cannot_be_verified": "Die Schlüsselsicherung kann nicht gestartet werden, da sie nicht verifiziert werden konnte.",
+	"setup_progress": "Einrichtungsfortschritt",
+	"setup_bootstrapCrossSinging": "Kreuzsignierung wird eingerichtet",
+	"setup_putMasterAccountData": "Hauptsignaturschlüssel wird gesichert",
+	"setup_putSelfAccountData": "Selbstsignaturschlüssel wird gesichert",
+	"setup_putUserAcountData": "Benutzersignaturschlüssel wird gesichert",
+	"setup_verfiyOwnDevice": "Dieses Gerät wird verifiziert",
+	"setup_postBackupVersion": "Sicheres Backup wird erstellt",
+	"setup_putBackupAccountData": "Backupschlüssel wird gesichert",
+	"setup_putRecoveryKeyAccountData": "Wiederherstellungsschlüsseldaten werden gespeichert",
+	"setup_putDefaultKeyAccountData": "Wiederherstellungsschlüssel wird eingerichtet",
 	"logout": "Abmelden",
 	"unverified_device": "Nicht verifiziertes Gerät",
 	"verify_your_device_before": "Verifizieren Sie Ihr Gerät vor dem Abmelden, um Ihre verschlüsselten Nachrichten zu speichern.",
@@ -52,7 +63,7 @@
 	"open_file": "Datei öffnen",
 	"open_pdf": "PDF öffnen",
 	"retry_download": "Download wiederholen",
-	"no_backup_present_on_server": "Kein Backup auf dem Server vorhanden!",
+
 	"backup_details": "Backup-Details",
 	"version": "Version",
 	"keys": "Schlüssel",
@@ -117,6 +128,7 @@
 		"spaces": "Räume",
 		"rooms": "Räume",
 		"direct_messages": "Direktnachrichten",
+		"activity": "Aktivität",
 		"blocked_user": "Gesperrter Benutzer",
 		"blocked_user_description": "Sie erhalten keine Nachrichten oder Einladungen von diesem Benutzer.",
 		"kicked_by": "Gekickt von",
@@ -130,8 +142,7 @@
 		"created_by_": "Erstellt von ",
 		"on_": "am ",
 		"invite_member": "Mitglied einladen",
-		"open_old_room": "Alten Raum öffnen",
-		"join_old_room": "Alten Raum beitreten"
+		"open_old_room": "Alten Raum öffnen"
 	},
 	"invite-user-prompt": {
 		"invite_user": "Benutzer einladen",

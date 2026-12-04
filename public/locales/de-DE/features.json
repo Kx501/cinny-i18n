@@ -57,7 +57,7 @@
 			"message_layout": "Nachrichtenlayout",
 			"message_spacing": "Nachrichtenabstand",
 			"legacy_username_color": "Legacy-Benutzernamenfarbe",
-			"hide_membership_change": "Mitgliedschaftsänderungen ausblenden",
+
 			"hide_profile_change": "Profiländerungen ausblenden",
 			"disable_media_auto": "Medien-Autoload deaktivieren",
 			"url_preview": "URL-Vorschau",
@@ -182,6 +182,8 @@
 			"yesterday": "Gestern",
 			"device_id": "Geräte-ID:",
 			"ip_address": "IP-Adresse:",
+			"encryption_key": "Verschlüsselungsschlüssel:",
+			"signing_key": "Signaturschlüssel:",
 			"device_key": "Geräteschlüssel:",
 			"loading": "Lädt...",
 			"device_name": "Gerätename",
@@ -237,7 +239,7 @@
 			"yet_another_matrix": "Noch ein Matrix-Client.",
 			"clear_cache": "Cache löschen",
 			"credits": "Danksagungen",
-			"the_matrix_js_sdk": "Das <a href=\"https://github.com/matrix-org/matrix-js-sdk\" rel=\"noreferrer noopener\" target=\"_blank\">matrix-js-sdk</a> ist © <a href=\"https://matrix.org/foundation\" rel=\"noreferrer noopener\" target=\"_blank\">The Matrix.org Foundation C.I.C</a> und wird unter den Bedingungen der <a href=\"http://www.apache.org/licenses/LICENSE-2.0\" rel=\"noreferrer noopener\" target=\"_blank\">Apache 2.0</a> verwendet.",
+
 			"the_twemoji_colr": "Die <a href=\"https://github.com/mozilla/twemoji-colr\" target=\"_blank\" rel=\"noreferrer noopener\">twemoji-colr</a>-Schriftart ist © <a href=\"https://mozilla.org/\" target=\"_blank\" rel=\"noreferrer noopener\">Mozilla Foundation</a> und wird unter den Bedingungen der <a href=\"http://www.apache.org/licenses/LICENSE-2.0\" target=\"_blank\" rel=\"noreferrer noopener\">Apache 2.0</a> verwendet.",
 			"the_twemoji": "Die <a href=\"https://twemoji.twitter.com\" target=\"_blank\" rel=\"noreferrer noopener\">Twemoji</a>-Emoji-Kunst ist © <a href=\"https://twemoji.twitter.com\" target=\"_blank\" rel=\"noreferrer noopener\">Twitter, Inc und andere Mitwirkende</a> und wird unter den Bedingungen der <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noreferrer noopener\">CC-BY 4.0</a> verwendet.",
 			"the_material_sound": "Die <a href=\"https://material.io/design/sound/sound-resources.html\" target=\"_blank\" rel=\"noreferrer noopener\">Material-Soundressourcen</a> sind © <a href=\"https://google.com\" target=\"_blank\" rel=\"noreferrer noopener\">Google</a> und werden unter den Bedingungen der <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noreferrer noopener\">CC-BY 4.0</a> verwendet."
@@ -411,6 +413,7 @@
 		"permissions": {
 			"permissions": "Berechtigungen",
 			"messages": "Nachrichten",
+			"send_encrypted_messages": "Verschlüsselte Nachrichten senden",
 			"send_messages": "Nachrichten senden",
 			"send_stickers": "Sticker senden",
 			"send_reactions": "Reaktionen senden",
@@ -548,6 +551,8 @@
 		"yesterday": "Gestern",
 		"no_permission_to_post": "Sie haben keine Berechtigung, in diesem Raum zu posten",
 		"open": "Öffnen",
+		"drop_files": "Dateien ablegen",
+		"send_an_encrypted_message": "Verschlüsselte Nachricht senden...",
 		"drop_files_in": "Dateien in \"{{roomName}}\" ablegen",
 		"drag_and_drop_files": "Dateien hier ablegen oder für Auswahldialog klicken",
 		"send_a_message": "Nachricht senden...",
@@ -594,6 +599,7 @@
 			"cancel": "Abbrechen"
 		},
 		"reaction-viewer": {
+			"reactions": "Reaktionen",
 			"reacted_with": "Reagiert mit :{{selectedShortcode}}:"
 		},
 		"room-pin-menu": {

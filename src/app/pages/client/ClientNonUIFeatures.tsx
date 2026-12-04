@@ -1,35 +1,32 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useAtomValue } from 'jotai';
-import React, { ReactNode, useCallback, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RoomEvent, RoomEventHandlerMap } from 'matrix-js-sdk';
 import { useTranslation } from 'react-i18next';
-import { roomToUnreadAtom, unreadEqual, unreadInfoToUnread } from '../../state/room/roomToUnread';
+import { useSetting } from '../../state/hooks/settings';
+import { unreadRoomsAtom } from '../../state/room/roomToUnread';
+import { roomToNotificationsAtom } from '../../state/room/roomToNotifications';
+import { notificationPermission, setFavicon, tryNotify } from '../../utils/dom';
 import LogoSVG from '../../../../public/res/svg/cinny.svg';
 import LogoUnreadSVG from '../../../../public/res/svg/cinny-unread.svg';
 import LogoHighlightSVG from '../../../../public/res/svg/cinny-highlight.svg';
-import NotificationSound from '../../../../public/sound/notification.ogg';
-import InviteSound from '../../../../public/sound/invite.ogg';
-import { notificationPermission, setFavicon } from '../../utils/dom';
-import { useSetting } from '../../state/hooks/settings';
-import { settingsAtom } from '../../state/settings';
-import { allInvitesAtom } from '../../state/room-list/inviteList';
-import { usePreviousValue } from '../../hooks/usePreviousValue';
-import { useMatrixClient } from '../../hooks/useMatrixClient';
+import { getRoomsTotalNotifications } from '../../state/hooks/roomNotifications';
+import { useClient } from '../../hooks/useClient';
 import { getInboxInvitesPath, getInboxNotificationsPath } from '../pathUtils';
-import {
-  getMemberDisplayName,
-  getNotificationType,
-  getUnreadInfo,
-  isNotificationEvent,
-} from '../../utils/room';
-import { NotificationType, UnreadInfo } from '../../../types/matrix/room';
-import { getMxIdLocalPart, mxcUrlToHttp } from '../../utils/matrix';
-import { useSelectedRoom } from '../../hooks/router/useSelectedRoom';
-import { useInboxNotificationsSelected } from '../../hooks/router/useInbox';
-import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
+import InviteSound from '../../../../public/sound/invite.ogg';
+import NotificationSound from '../../../../public/sound/notification.ogg';
+import { useSound } from '../../hooks/useSound';
 
 function SystemEmojiFeature() {
-  const [twitterEmoji] = useSetting(settingsAtom, 'twitterEmoji');
+  const [twitterEmoji] = useSetting('twitterEmoji');
 
   if (twitterEmoji) {
     document.documentElement.style.setProperty('--font-emoji', 'Twemoji');
@@ -41,7 +38,7 @@ function SystemEmojiFeature() {
 }
 
 function PageZoomFeature() {
-  const [pageZoom] = useSetting(settingsAtom, 'pageZoom');
+  const [pageZoom] = useSetting('pageZoom');
 
   if (pageZoom === 100) {
     document.documentElement.style.removeProperty('font-size');
@@ -53,40 +50,36 @@ function PageZoomFeature() {
 }
 
 function FaviconUpdater() {
-  const roomToUnread = useAtomValue(roomToUnreadAtom);
+  const unreadRooms = useAtomValue(unreadRoomsAtom);
+  const roomToNotifications = useAtomValue(roomToNotificationsAtom);
+
+  const notificaitonCount = useMemo(() => {
+    const total = getRoomsTotalNotifications(roomToNotifications);
+    return total;
+  }, [roomToNotifications]);
 
   useEffect(() => {
-    let notification = false;
-    let highlight = false;
-    roomToUnread.forEach((unread) => {
-      if (unread.total > 0) {
-        notification = true;
-      }
-      if (unread.highlight > 0) {
-        highlight = true;
-      }
-    });
-
-    if (notification) {
-      setFavicon(highlight ? LogoHighlightSVG : LogoUnreadSVG);
+    if (unreadRooms || notificaitonCount.count > 0) {
+      setFavicon(notificaitonCount.highlight ? LogoHighlightSVG : LogoUnreadSVG);
     } else {
       setFavicon(LogoSVG);
     }
-  }, [roomToUnread]);
+  }, [unreadRooms, notificaitonCount]);
 
   return null;
 }
 
 function InviteNotifications() {
   const { t } = useTranslation();
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const invites = useAtomValue(allInvitesAtom);
-  const perviousInviteLen = usePreviousValue(invites.length, 0);
-  const mx = useMatrixClient();
-
+  const ct = useClient();
   const navigate = useNavigate();
-  const [showNotifications] = useSetting(settingsAtom, 'showNotifications');
-  const [notificationSound] = useSetting(settingsAtom, 'isNotificationSounds');
+
+  const { play } = useSound(InviteSound);
+
+  const prevInviteCount = useRef(ct.rooms.invite.read.length);
+
+  const [showNotifications] = useSetting('showNotifications');
+  const [notificationSound] = useSetting('isNotificationSounds');
 
   const notify = useCallback(
     (count: number) => {
@@ -102,65 +95,61 @@ function InviteNotifications() {
         noti.close();
       };
     },
-    [navigate]
+    [navigate, t]
   );
-
-  const playSound = useCallback(() => {
-    const audioElement = audioRef.current;
-    audioElement?.play();
-  }, []);
 
   useEffect(() => {
-    if (invites.length > perviousInviteLen && mx.getSyncState() === 'SYNCING') {
-      if (showNotifications && notificationPermission('granted')) {
-        notify(invites.length - perviousInviteLen);
+    const handleInvite = (invites: string[]) => {
+      const prevCount = prevInviteCount.current;
+
+      if (invites.length > prevCount) {
+        if (showNotifications && notificationPermission('granted')) {
+          tryNotify(() => notify(invites.length - prevCount));
+        }
+
+        if (notificationSound) {
+          play();
+        }
       }
 
-      if (notificationSound) {
-        playSound();
-      }
-    }
-  }, [mx, invites, perviousInviteLen, showNotifications, notificationSound, notify, playSound]);
+      prevInviteCount.current = invites.length;
+    };
+    const unsub = ct.rooms.invite.subscribe(handleInvite);
 
-  return (
-    // eslint-disable-next-line jsx-a11y/media-has-caption
-    <audio ref={audioRef} style={{ display: 'none' }}>
-      <source src={InviteSound} type="audio/ogg" />
-    </audio>
-  );
+    return unsub;
+  }, [ct, showNotifications, notificationSound, notify, play]);
+
+  return null;
 }
 
 function MessageNotifications() {
   const { t } = useTranslation();
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const notifRef = useRef<Notification>();
-  const unreadCacheRef = useRef<Map<string, UnreadInfo>>(new Map());
-  const mx = useMatrixClient();
-  const useAuthentication = useMediaAuthentication();
-  const [showNotifications] = useSetting(settingsAtom, 'showNotifications');
-  const [notificationSound] = useSetting(settingsAtom, 'isNotificationSounds');
-
+  const ct = useClient();
   const navigate = useNavigate();
-  const notificationSelected = useInboxNotificationsSelected();
-  const selectedRoomId = useSelectedRoom();
+  const notifRef = useRef<Notification>();
+
+  const { play } = useSound(NotificationSound);
+
+  const roomToNotifications = useAtomValue(roomToNotificationsAtom);
+
+  const notifications = useMemo(
+    () => getRoomsTotalNotifications(roomToNotifications),
+    [roomToNotifications]
+  );
+
+  const prevNotificationCount = useRef(notifications.count);
+
+  const [showNotifications] = useSetting('showNotifications');
+  const [notificationSound] = useSetting('isNotificationSounds');
 
   const notify = useCallback(
-    ({
-      roomName,
-      roomAvatar,
-      username,
-    }: {
-      roomName: string;
-      roomAvatar?: string;
-      username: string;
-      roomId: string;
-      eventId: string;
-    }) => {
-      const noti = new window.Notification(roomName, {
-        icon: roomAvatar,
-        badge: roomAvatar,
-        body: `${t('pages:client.new_inbox_notification_from')} ${username}`,
+    (total: number) => {
+      const noti = new window.Notification(t('pages:client.new_messages', { count: total }), {
+        icon: LogoSVG,
+        badge: LogoSVG,
+        body: t('pages:client.unread_notifications'),
         silent: true,
+        tag: 'cinny-messages',
       });
 
       noti.onclick = () => {
@@ -172,95 +161,30 @@ function MessageNotifications() {
       notifRef.current?.close();
       notifRef.current = noti;
     },
-    [navigate]
+    [navigate, t]
   );
 
-  const playSound = useCallback(() => {
-    const audioElement = audioRef.current;
-    audioElement?.play();
-  }, []);
-
   useEffect(() => {
-    const handleTimelineEvent: RoomEventHandlerMap[RoomEvent.Timeline] = (
-      mEvent,
-      room,
-      toStartOfTimeline,
-      removed,
-      data
-    ) => {
-      if (mx.getSyncState() !== 'SYNCING') return;
-      if (document.hasFocus() && (selectedRoomId === room?.roomId || notificationSelected)) return;
-      if (
-        !room ||
-        !data.liveEvent ||
-        room.isSpaceRoom() ||
-        !isNotificationEvent(mEvent) ||
-        getNotificationType(mx, room.roomId) === NotificationType.Mute
-      ) {
-        return;
-      }
+    const previousCount = prevNotificationCount.current;
+    if (document.hasFocus()) return;
 
-      const sender = mEvent.getSender();
-      const eventId = mEvent.getId();
-      if (!sender || !eventId || mEvent.getSender() === mx.getUserId()) return;
-      const unreadInfo = getUnreadInfo(room);
-      const cachedUnreadInfo = unreadCacheRef.current.get(room.roomId);
-      unreadCacheRef.current.set(room.roomId, unreadInfo);
-
-      if (unreadInfo.total === 0) return;
-      if (
-        cachedUnreadInfo &&
-        unreadEqual(unreadInfoToUnread(cachedUnreadInfo), unreadInfoToUnread(unreadInfo))
-      ) {
-        return;
+    if (notifications.count > previousCount) {
+      if (notificationSound) {
+        play();
       }
 
       if (showNotifications && notificationPermission('granted')) {
-        const avatarMxc =
-          room.getAvatarFallbackMember()?.getMxcAvatarUrl() ?? room.getMxcAvatarUrl();
-        notify({
-          roomName: room.name ?? t('pages:client.unknown'),
-          roomAvatar: avatarMxc
-            ? mxcUrlToHttp(mx, avatarMxc, useAuthentication, 96, 96, 'crop') ?? undefined
-            : undefined,
-          username: getMemberDisplayName(room, sender) ?? getMxIdLocalPart(sender) ?? sender,
-          roomId: room.roomId,
-          eventId,
-        });
+        tryNotify(() => notify(notifications.count));
       }
+    }
 
-      if (notificationSound) {
-        playSound();
-      }
-    };
-    mx.on(RoomEvent.Timeline, handleTimelineEvent);
-    return () => {
-      mx.removeListener(RoomEvent.Timeline, handleTimelineEvent);
-    };
-  }, [
-    mx,
-    notificationSound,
-    notificationSelected,
-    showNotifications,
-    playSound,
-    notify,
-    selectedRoomId,
-    useAuthentication,
-  ]);
+    prevNotificationCount.current = notifications.count;
+  }, [notifications, notificationSound, showNotifications, ct, notify, play]);
 
-  return (
-    // eslint-disable-next-line jsx-a11y/media-has-caption
-    <audio ref={audioRef} style={{ display: 'none' }}>
-      <source src={NotificationSound} type="audio/ogg" />
-    </audio>
-  );
+  return null;
 }
 
-type ClientNonUIFeaturesProps = {
-  children: ReactNode;
-};
-
-export function ClientNonUIFeatures({ children }: ClientNonUIFeaturesProps) {
+export function ClientNonUIFeatures() {
   return (
     <>
       <SystemEmojiFeature />
@@ -268,7 +192,6 @@ export function ClientNonUIFeatures({ children }: ClientNonUIFeaturesProps) {
       <FaviconUpdater />
       <InviteNotifications />
       <MessageNotifications />
-      {children}
     </>
   );
 }

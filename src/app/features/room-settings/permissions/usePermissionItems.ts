@@ -1,20 +1,42 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MessageEvent, StateEvent } from '../../../../types/matrix/room';
-import { PermissionGroup } from '../../common-settings/permissions';
+import { PermissionGroup, PermissionItem } from '../../common-settings/permissions';
 
-export const usePermissionGroups = (): PermissionGroup[] => {
+export const usePermissionGroups = (encryptedRoom: boolean): PermissionGroup[] => {
   const { t } = useTranslation();
   const groups: PermissionGroup[] = useMemo(() => {
+    const messages: PermissionItem[] = [
+      {
+        location: {
+          key: MessageEvent.RoomMessage,
+        },
+        name: t('features:room-settings.permissions.send_messages'),
+      },
+    ];
+
+    if (encryptedRoom) {
+      messages.push({
+        location: {
+          key: MessageEvent.RoomMessageEncrypted,
+        },
+        name: t('features:room-settings.permissions.send_encrypted_messages'),
+      });
+    }
+
     const messagesGroup: PermissionGroup = {
       name: t('features:room-settings.permissions.messages'),
       items: [
-        {
-          location: {
-            key: MessageEvent.RoomMessage,
-          },
-          name: t('features:room-settings.permissions.send_messages'),
-        },
+        ...messages,
         {
           location: {
             key: MessageEvent.Sticker,
@@ -224,7 +246,7 @@ export const usePermissionGroups = (): PermissionGroup[] => {
       roomSettingsGroup,
       otherSettingsGroup,
     ];
-  }, [t]);
+  }, [encryptedRoom, t]);
 
   return groups;
 };

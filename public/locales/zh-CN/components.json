@@ -1,4 +1,15 @@
 {
+	"backup_cannot_be_verified": "无法启动密钥备份，因为无法验证该备份。",
+	"setup_progress": "设置进度",
+	"setting_up_cross_signing": "正在设置交叉签名",
+	"securing_master_signing_key": "正在保护主签名密钥",
+	"securing_self_signing_key": "正在保护自签名密钥",
+	"securing_user_signing_key": "正在保护用户签名密钥",
+	"verifying_this_device": "正在验证此设备",
+	"creating_your_secure_backup": "正在创建安全备份",
+	"securing_your_backup_key": "正在保护备份密钥",
+	"saving_your_recovery_key_information": "正在保存恢复密钥信息",
+	"setting_up_your_recovery_key": "正在设置恢复密钥",
 	"logout": "退出登录",
 	"unverified_device": "未验证设备",
 	"verify_your_device_before": "在退出登录前验证您的设备，以保存加密消息。",
@@ -19,6 +30,17 @@
 	"passphrase_optional": "密码（可选）",
 	"continue": "继续",
 	"authentication_steps_to_perform": "执行此操作的认证步骤不受客户端支持。",
+	"authentication": "身份验证",
+	"choose_an_authentication_method": "选择一种身份验证方式以执行此操作。",
+	"continue_with_password": "使用密码继续",
+	"continue_with_sso": "使用 SSO 继续",
+	"downloading": "正在下载",
+	"no_key_backup_has_been_configured": "尚未配置密钥备份。",
+	"sticker": "贴纸",
+	"image": "图片",
+	"video": "视频",
+	"audio": "音频",
+	"file": "文件",
 	"store_the_recovery_key": "请妥善保管恢复密钥，无法访问其他设备时需用它验证身份",
 	"hide": "隐藏",
 	"show": "显示",
@@ -52,7 +74,7 @@
 	"open_file": "打开文件",
 	"open_pdf": "打开PDF",
 	"retry_download": "重试下载",
-	"no_backup_present_on_server": "服务器上暂无备份！",
+
 	"backup_details": "备份详情",
 	"version": "版本",
 	"keys": "密钥",
@@ -107,8 +129,10 @@
 		"kick": "踢出",
 		"ban": "封禁",
 		"self_demotion": "自我降级",
+		"you_are_about_to_demote_yourself": "您即将降低自己的权限！之后将无法自行恢复此权限，确定要继续吗？",
 		"demote": "降级",
 		"shared_power": "共享权限",
+		"you_are_promoting_the_user_to_have": "您即将将该用户提升至与自己相同的权限！之后将无法更改其权限，确定要继续吗？",
 		"promote": "提升",
 		"manage_powers": "管理权限",
 		"message": "消息",
@@ -117,6 +141,8 @@
 		"spaces": "空间",
 		"rooms": "房间",
 		"direct_messages": "私信",
+		"activity": "活动",
+		"local_time": "本地时间",
 		"blocked_user": "已屏蔽用户",
 		"blocked_user_description": "您不会收到来自此用户的任何消息或邀请。",
 		"kicked_by": "被踢出者",
@@ -130,8 +156,7 @@
 		"created_by_": "创建者：",
 		"on_": "于 ",
 		"invite_member": "邀请成员",
-		"open_old_room": "打开旧房间",
-		"join_old_room": "加入旧房间"
+		"open_old_room": "打开旧房间"
 	},
 	"invite-user-prompt": {
 		"invite_user": "邀请用户",
@@ -172,6 +197,9 @@
 	},
 	"image-pack-view": {
 		"emojis_stickers": "表情符号和贴纸",
+		"undo": "撤销",
+		"shortcode": "简码：",
+		"body": "正文：",
 		"failed_to_apply_changes": "应用更改失败！请重试。",
 		"changes_saved": "更改已保存！确认后应用。",
 		"reset": "重置",
@@ -195,6 +223,10 @@
 		"both": "两者",
 		"sticker": "贴纸",
 		"emoji": "表情符号"
+	},
+	"encrypted-event": {
+		"decrypt_message_event_to_view": "解密消息事件后即可查看。",
+		"waiting_for_message_to_be_decrypted": "正在等待消息解密……"
 	},
 	"room-card": {
 		"cancel": "取消",
@@ -234,7 +266,17 @@
 		}
 	},
 	"message": {
+		"open_location": "打开位置",
+		"sent_event": "发送了 <event/> 事件",
+		"and": "和",
+		"others_count_one": "{{count}} 人",
+		"others_count_other": "{{count}} 人",
+		"_reacted_with_": " 作出了回应 ",
+		"reacting_with_": "正在回应 ",
+		"toggle_wrap": "切换换行",
+		"click_to_see_image": "点击查看图片",
 		"content": {
+			"thumbnail": "缩略图",
 			"this_message_has_been_deleted": "此消息已被删除",
 			"this_message_has_been_deleted_reason": "此消息已被删除。{{reason}}",
 			"unsupported_message": "不支持的消息",
@@ -272,7 +314,11 @@
 		"copy_all": "全部复制"
 	},
 	"splash-screen": {
-		"cinny": "Cinny"
+		"cinny": "Cinny",
+		"cinny_logo": "Cinny 标志"
+	},
+	"auth-layout": {
+		"cinny_logo": "Cinny 标志"
 	},
 	"leave-space-prompt": {
 		"leave_space": "离开空间",
@@ -299,6 +345,8 @@
 		"leave": "离开"
 	},
 	"image-viewer": {
+		"zoom_out": "缩小",
+		"zoom_in": "放大",
 		"download": "下载"
 	},
 	"image-editor": {
@@ -317,7 +365,10 @@
 	},
 	"editor": {
 		"autocomplete": {
-			"unknown_room": "未知房间"
+			"unknown_room": "未知房间",
+			"emojis": "表情符号",
+			"rooms": "房间",
+			"mentions": "提及"
 		},
 		"heading_1": "标题 1",
 		"heading_2": "标题 2",
@@ -339,6 +390,7 @@
 		"send_a_message": "发送消息..."
 	},
 	"pdf-viewer": {
+		"page_number": "页码",
 		"zoom_out": "缩小",
 		"zoom_in": "放大",
 		"download": "下载",
@@ -349,6 +401,11 @@
 		"jump_to_page": "跳转到页面"
 	},
 	"uia-stages": {
+		"reset_encryption_identity": "重置加密身份",
+		"reset_encryption_identity_description": "要重置端到端加密交叉签名身份，您需要在账户面板中批准此请求。",
+		"open_account_dashboard_and_approve": "打开账户面板并批准此请求。",
+		"return_and_continue": "批准后返回此处并继续。",
+		"open_account_dashboard": "打开账户面板",
 		"invalid_data": "无效数据",
 		"no_valid_data_found": "未找到有效数据，无法继续 ReCAPTCHA 验证。",
 		"cancel": "取消",

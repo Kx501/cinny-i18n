@@ -1,14 +1,24 @@
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
+
+Please see LICENSE file in root of repository for full details.
+*/
+
 import React, { FormEventHandler, ReactNode, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Badge, Box, Button, Chip, Icon, Icons, Input, Text } from 'folds';
 import { UsageSwitcher, useUsageStr } from './UsageSwitcher';
-import { mxcUrlToHttp } from '../../utils/matrix';
 import * as css from './style.css';
 import { ImageUsage, imageUsageEqual, PackImageReader } from '../../plugins/custom-emoji';
-import { useMatrixClient } from '../../hooks/useMatrixClient';
 import { SettingTile } from '../setting-tile';
 import { useObjectURL } from '../../hooks/useObjectURL';
-import { createUploadAtom, TUploadAtom } from '../../state/upload';
+import { createUploadAtom, UploadAtom } from '../../state/upload';
 import { replaceSpaceWithDash } from '../../utils/common';
+import { useClient } from '../../hooks/useClient';
+import { mxcToHttp } from '../../../client/mxcToHttp';
 
 type ImageTileProps = {
   defaultShortcode: string;
@@ -30,7 +40,8 @@ export function ImageTile({
   onDeleteToggle,
   deleted,
 }: ImageTileProps) {
-  const mx = useMatrixClient();
+  const ct = useClient();
+  const { t } = useTranslation();
   const getUsageStr = useUsageStr();
 
   return (
@@ -38,7 +49,7 @@ export function ImageTile({
       before={
         <img
           className={css.ImagePackImage}
-          src={mxcUrlToHttp(mx, image.url, useAuthentication) ?? ''}
+          src={mxcToHttp(ct.session.baseUrl, image.url, useAuthentication).url() ?? ''}
           alt={image.shortcode}
           loading="lazy"
         />
@@ -71,7 +82,11 @@ export function ImageTile({
               radii="Pill"
               onClick={() => onDeleteToggle?.(defaultShortcode)}
             >
-              {deleted ? <Text size="B300">Undo</Text> : <Icon size="50" src={Icons.Delete} />}
+                {deleted ? (
+                  <Text size="B300">{t('components:image-pack-view.undo')}</Text>
+                ) : (
+                  <Icon size="50" src={Icons.Delete} />
+                )}
             </Chip>
             {!deleted && (
               <Chip
@@ -79,7 +94,7 @@ export function ImageTile({
                 radii="Pill"
                 onClick={() => onEdit?.(defaultShortcode, image)}
               >
-                <Text size="B300">Edit</Text>
+                <Text size="B300">{t('components:image-pack-view.edit')}</Text>
               </Chip>
             )}
           </Box>
@@ -91,7 +106,7 @@ export function ImageTile({
 
 type ImageTileUploadProps = {
   file: File;
-  children: (uploadAtom: TUploadAtom) => ReactNode;
+  children: (uploadAtom: UploadAtom) => ReactNode;
 };
 export function ImageTileUpload({ file, children }: ImageTileUploadProps) {
   const url = useObjectURL(file);
@@ -120,7 +135,8 @@ export function ImageTileEdit({
   onCancel,
   onSave,
 }: ImageTileEditProps) {
-  const mx = useMatrixClient();
+  const ct = useClient();
+  const { t } = useTranslation();
   const defaultUsage = image.usage ?? packUsage;
 
   const [unsavedUsage, setUnsavedUsages] = useState(defaultUsage);
@@ -162,7 +178,7 @@ export function ImageTileEdit({
       before={
         <img
           className={css.ImagePackImage}
-          src={mxcUrlToHttp(mx, image.url, useAuthentication) ?? ''}
+          src={mxcToHttp(ct.session.baseUrl, image.url, useAuthentication).url() ?? ''}
           alt={image.shortcode}
           loading="lazy"
         />
@@ -171,7 +187,7 @@ export function ImageTileEdit({
       <Box as="form" onSubmit={handleSubmit} direction="Column" gap="200">
         <Box direction="Column" className={css.ImagePackImageInputs}>
           <Input
-            before={<Text size="L400">Shortcode:</Text>}
+            before={<Text size="L400">{t('components:image-pack-view.shortcode')}</Text>}
             defaultValue={image.shortcode}
             name="shortcodeInput"
             variant="Secondary"
@@ -181,7 +197,7 @@ export function ImageTileEdit({
             autoFocus
           />
           <Input
-            before={<Text size="L400">Body:</Text>}
+            before={<Text size="L400">{t('components:image-pack-view.body')}</Text>}
             defaultValue={image.body}
             name="bodyInput"
             variant="Secondary"
@@ -195,7 +211,7 @@ export function ImageTileEdit({
           </Box>
           <Box grow="Yes" />
           <Button type="submit" variant="Success" size="300" radii="300">
-            <Text size="B300">Save</Text>
+            <Text size="B300">{t('components:image-pack-view.save')}</Text>
           </Button>
           <Button
             type="reset"
@@ -205,7 +221,7 @@ export function ImageTileEdit({
             radii="300"
             onClick={() => onCancel(defaultShortcode)}
           >
-            <Text size="B300">Cancel</Text>
+            <Text size="B300">{t('components:image-pack-view.cancel')}</Text>
           </Button>
         </Box>
       </Box>

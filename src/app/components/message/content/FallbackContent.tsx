@@ -1,75 +1,35 @@
-import { Box, Icon, Icons, Text, as, color, config } from 'folds';
-import React from 'react';
 import { useTranslation } from 'react-i18next';
+/*
+Cinny Project
+Copyright 2021-present Ajay Bura
+SPDX-License-Identifier: AGPL-3.0-only
+https://cinny.in
 
-const warningStyle = { color: color.Warning.Main, opacity: config.opacity.P300 };
+Please see LICENSE file in root of repository for full details.
+*/
+
+import { Box, ContainerColor, Icon, IconSrc, Icons, Text, as, color, config } from 'folds';
+import React, { ReactNode } from 'react';
+
 const criticalStyle = { color: color.Critical.Main, opacity: config.opacity.P300 };
 
-export const MessageDeletedContent = as<'div', { children?: never; reason?: string }>(
-  ({ reason, ...props }, ref) => {
-    const { t } = useTranslation();
-    return (
-      <Box as="span" alignItems="Center" gap="100" style={warningStyle} {...props} ref={ref}>
-        <Icon size="50" src={Icons.Delete} />
-        {reason ? (
-          <i>{t('components:message.content.this_message_has_been_deleted_reason', { reason })}</i>
-        ) : (
-          <i>{t('components:message.content.this_message_has_been_deleted')}</i>
-        )}
-      </Box>
-    );
-  }
-);
-
-export const MessageUnsupportedContent = as<'div', { children?: never }>(({ ...props }, ref) => {
-  const { t } = useTranslation();
+type FallbackContentProps = {
+  iconSrc: IconSrc;
+  children?: ReactNode;
+  variant?: ContainerColor;
+};
+export function FallbackContent({ variant, iconSrc, children }: FallbackContentProps) {
   return (
-    <Box as="span" alignItems="Center" gap="100" style={criticalStyle} {...props} ref={ref}>
-      <Icon size="50" src={Icons.Warning} />
-      <i>{t('components:message.content.unsupported_message')}</i>
+    <Box
+      style={{ color: variant ? color[variant].OnContainer : undefined }}
+      alignItems="Center"
+      gap="100"
+    >
+      <Icon size="50" src={iconSrc} />
+      {children}
     </Box>
   );
-});
-
-export const MessageFailedContent = as<'div', { children?: never }>(({ ...props }, ref) => {
-  const { t } = useTranslation();
-  return (
-    <Box as="span" alignItems="Center" gap="100" style={criticalStyle} {...props} ref={ref}>
-      <Icon size="50" src={Icons.Warning} />
-      <i>{t('components:message.content.failed_to_load_message')}</i>
-    </Box>
-  );
-});
-
-export const MessageBadEncryptedContent = as<'div', { children?: never }>(({ ...props }, ref) => {
-  const { t } = useTranslation();
-  return (
-    <Box as="span" alignItems="Center" gap="100" style={warningStyle} {...props} ref={ref}>
-      <Icon size="50" src={Icons.Lock} />
-      <i>{t('components:message.content.unable_to_decrypt_message')}</i>
-    </Box>
-  );
-});
-
-export const MessageNotDecryptedContent = as<'div', { children?: never }>(({ ...props }, ref) => {
-  const { t } = useTranslation();
-  return (
-    <Box as="span" alignItems="Center" gap="100" style={warningStyle} {...props} ref={ref}>
-      <Icon size="50" src={Icons.Lock} />
-      <i>{t('components:message.content.this_message_is_not_decrypted_yet')}</i>
-    </Box>
-  );
-});
-
-export const MessageBrokenContent = as<'div', { children?: never }>(({ ...props }, ref) => {
-  const { t } = useTranslation();
-  return (
-    <Box as="span" alignItems="Center" gap="100" style={criticalStyle} {...props} ref={ref}>
-      <Icon size="50" src={Icons.Warning} />
-      <i>{t('components:message.content.broken_message')}</i>
-    </Box>
-  );
-});
+}
 
 export const MessageEmptyContent = as<'div', { children?: never }>(({ ...props }, ref) => {
   const { t } = useTranslation();
