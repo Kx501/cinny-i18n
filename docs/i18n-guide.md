@@ -22,8 +22,9 @@ public/locales/
 
 Before diving into the details, here are some important concepts:
 
-- **Namespace**: Each translation file (like `features.json`) represents a namespace. When using translations, you specify the namespace with a colon: `features:room.new_messages`
-- **Translation Key**: A unique identifier for each piece of text. Keys are generated from the original English text
+- **Namespace**: The translation filename within a language directory, without the extension. For example, `features` refers to `features.json` and appears before the colon in a translation reference.
+- **Group**: A JSON object in a translation file. An object can contain strings and subgroups. Use dots to join the groups in a reference.
+- **Translation key**: The last part of the path, derived from the original English text. In `features:common-settings.activity.activity_types`, `features` is the namespace, `common-settings.activity` is the group path, and `activity_types` is the translation key.
 - **Language Code**: Standard codes like `en-US` (English, United States), `zh-CN` (Chinese, Simplified), `fr-FR` (French, France)
 
 ## Translation Key Naming Convention
@@ -35,11 +36,12 @@ Each translation file is a namespace (e.g., `features.json` → namespace `featu
 - **Cleaning rules**: Remove special characters, convert spaces to underscores, lowercase
 - **Direct truncation**: Truncate from the beginning of the original text to ensure key uniqueness
 - **Name collisions**: If a translation key has the same name as a direct subgroup within the same group, prefix the translation key with `_`. For example, if `room` already contains a `settings` subgroup, use `room._settings` for the “Settings” label at the same level. The same name can appear at different levels, as in `room.settings.settings`.
-- **Key name reuse**: Key names can only be reused within the same group
+- **Key reuse**: Reuse an existing key when the namespace, full group path, and meaning all match. Separate groups can each contain a key with the same name.
 
 ### Organization Principles
 
-- **Group by namespace**: Organize translations by namespace (`components`, `features`, `hooks`, `pages`, `util`, etc.)
+- **Follow the source directories**: Choose the namespace based on the source area. For example, `src/app/features/` maps to `features.json`. Each subdirectory below that area maps to a group. The source filename adds no group of its own. For example, text from `src/app/features/common-settings/activity/Activity.tsx` belongs under `common-settings.activity` in `features.json`.
+- **Keys at the root**: When a source file is directly in the directory for a namespace, its keys can go at the root of the translation file. For example, `src/app/components/SecretStorage.tsx` uses `components:verify`. Use the same namespace, group path, and key for a given string in every language.
 - **Keep it simple**: Maintain a consistent format and structure
 - **Variable usage**: Use double curly braces `{{variable}}` as placeholders. Variable names should reflect the actual content (e.g., `{{count}}`, `{{type}}`, `{{version}}`), avoid using generic names (e.g., `{{value}}`). Variable names must be preserved exactly when translating, but the order of placeholders can be adjusted according to different language grammar conventions.
 
@@ -48,7 +50,7 @@ Each translation file is a namespace (e.g., `features.json` → namespace `featu
 **File structure example**:
 
 ```
-src/
+src/app/
 ├── features/
 │   ├── room/
 │   │   ├── RoomTimeline.tsx     // "New messages", " accepted "

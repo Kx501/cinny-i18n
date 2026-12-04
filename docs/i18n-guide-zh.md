@@ -21,8 +21,9 @@ public/locales/
 
 在深入了解细节之前，这里有一些重要概念：
 
-- **命名空间**：每个翻译文件（如 `features.json`）代表一个命名空间。使用翻译时，用冒号指定命名空间：`features:room.new_messages`
-- **翻译键**：每段文本的唯一标识符。键是从原始英文文本生成的
+- **命名空间**：对应语言目录下的翻译文件名。比如 `features` 对应 `features.json`，写在引用的冒号左侧。
+- **分组**：翻译文件中的 JSON 对象。对象可以包含文案和子分组，引用时用点号连接各层分组。
+- **文案键**：引用路径的最后一段，由英文原文生成。在 `features:common-settings.activity.activity_types` 中，`features` 是命名空间，`common-settings.activity` 是分组路径，`activity_types` 是文案键。
 - **语言代码**：标准代码，如 `en-US`（英语，美国）、`zh-CN`（中文，简体）、`fr-FR`（法语，法国）
 
 ## 翻译键命名规范
@@ -34,11 +35,12 @@ public/locales/
 - **清理规则**：移除特殊字符，将空格转换为下划线，统一为小写
 - **直接截断**：从原文开头开始截断，确保键名唯一性
 - **重名处理**：如果文案键与所属分组下的某个直属子分组同名，则在文案键前加 `_`。例如，`room` 下已有 `settings` 子分组，放在同一层的 “Settings” 文案使用 `room._settings`。不同层级的同名项可以共存，例如 `room.settings.settings`。
-- **键名复用**：键名只能在相同分组内复用
+- **键名复用**：只有命名空间和完整分组路径都相同，且文案含义一致时，才复用已有的文案键。不同分组可以各自使用同名键。
 
 ### 组织原则
 
-- **按命名空间分组**：按命名空间组织翻译（`components`、`features`、`hooks`、`pages`、`util` 等）
+- **按源码目录组织**：先按源码所属区域选择命名空间，如 `src/app/features/` 对应 `features.json`。在该区域下，按源码的子目录逐层找到对应的分组。文件名本身不额外增加一层分组。例如，`src/app/features/common-settings/activity/Activity.tsx` 的文案放在 `features.json` 的 `common-settings.activity` 下。
+- **根级文案**：源码直接位于命名空间对应的目录时，文案可以放在翻译文件根部。例如，`src/app/components/SecretStorage.tsx` 使用 `components:verify`。各语言的同一条文案使用相同的命名空间、分组路径和文案键。
 - **保持简洁**：保持一致的格式和结构
 - **变量使用**：使用双大括号 `{{variable}}` 作为占位符。变量名应反映实际内容（如 `{{count}}`、`{{type}}`、`{{version}}`），避免使用通用名称（如 `{{value}}`）。翻译时必须保留变量名不变，但占位符的顺序可以根据不同语言的语法习惯调整。
 
@@ -47,7 +49,7 @@ public/locales/
 **文件结构示例**：
 
 ```
-src/
+src/app/
 ├── features/
 │   ├── room/
 │   │   ├── RoomTimeline.tsx     // "New messages", " accepted "
