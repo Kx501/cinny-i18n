@@ -34,7 +34,7 @@ Each translation file is a namespace (e.g., `features.json` → namespace `featu
 
 - **Cleaning rules**: Remove special characters, convert spaces to underscores, lowercase
 - **Direct truncation**: Truncate from the beginning of the original text to ensure key uniqueness
-- **Duplicate handling**: When the parent key name is the same as the child group name, prefix the key with an underscore (e.g., `settings` group and `settings` key → `_settings`)
+- **Name collisions**: If a translation key has the same name as a direct subgroup within the same group, prefix the translation key with `_`. For example, if `room` already contains a `settings` subgroup, use `room._settings` for the “Settings” label at the same level. The same name can appear at different levels, as in `room.settings.settings`.
 - **Key name reuse**: Key names can only be reused within the same group
 
 ### Organization Principles

@@ -58,12 +58,12 @@ const useRoomSettingsMenuItems = (): RoomSettingsMenuItem[] => {
       },
       {
         page: RoomSettingsPage.MembersPage,
-        name: t('features:room-settings._members'),
+        name: t('features:room-settings.members'),
         icon: Icons.User,
       },
       {
         page: RoomSettingsPage.ActivityPage,
-        name: 'Activity',
+        name: t('features:room-settings.activity'),
         icon: Icons.Clock,
       },
       {
@@ -73,12 +73,12 @@ const useRoomSettingsMenuItems = (): RoomSettingsMenuItem[] => {
       },
       {
         page: RoomSettingsPage.EmojisStickersPage,
-        name: t('features:room-settings._emojis_stickers'),
+        name: t('features:room-settings.emojis_stickers'),
         icon: Icons.Smile,
       },
       {
         page: RoomSettingsPage.DeveloperToolsPage,
-        name: t('features:room-settings._developer_tools'),
+        name: t('features:room-settings.developer_tools'),
         icon: Icons.Terminal,
       },
     ],

@@ -606,7 +606,7 @@ export function Activity({ initialSenders, requestClose }: ActivityProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              {t('features:common-settings.activity._activity')}
+              {t('features:common-settings.activity.activity')}
             </Text>
           </Box>
           <Box shrink="No">

@@ -180,7 +180,6 @@
 		},
 		"inbox": {
 			"inbox": "收件箱",
-			"open": "打开",
 			"notifications": "通知",
 			"invites": "邀请",
 			"no_notifications": "没有通知",

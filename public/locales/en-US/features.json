@@ -408,7 +408,7 @@
             "no_members": "No \"{{filter}}\" Members"
         },
         "activity": {
-			"_activity": "Activity",
+            "activity": "Activity",
             "activity_types": "Activity Types",
             "access_privacy": "Access & privacy",
             "by_type": "By Type",
@@ -520,11 +520,12 @@
         }
     },
     "room-settings": {
+        "activity": "Activity",
         "_general": "General",
-        "_members": "Members",
+        "members": "Members",
         "_permissions": "Permissions",
-        "_emojis_stickers": "Emojis & Stickers",
-        "_developer_tools": "Developer Tools",
+        "emojis_stickers": "Emojis & Stickers",
+        "developer_tools": "Developer Tools",
         "general": {
             "general": "General",
             "options": "Options",
@@ -569,6 +570,7 @@
         }
     },
     "space-settings": {
+        "activity": "Activity",
         "general": {
             "general": "General",
             "options": "Options",

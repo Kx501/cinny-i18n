@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar, Box, config, Icon, IconButton, Icons, IconSrc, MenuItem, Text } from 'folds';
 import { PageNav, PageNavContent, PageNavHeader, PageRoot } from '../../components/page';
 import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
@@ -46,8 +47,9 @@ type SpaceSettingsMenuItem = {
   icon: IconSrc;
 };
 
-const useSpaceSettingsMenuItems = (): SpaceSettingsMenuItem[] =>
-  useMemo(
+const useSpaceSettingsMenuItems = (): SpaceSettingsMenuItem[] => {
+  const { t } = useTranslation();
+  return useMemo(
     () => [
       {
         page: SpaceSettingsPage.GeneralPage,
@@ -61,7 +63,7 @@ const useSpaceSettingsMenuItems = (): SpaceSettingsMenuItem[] =>
       },
       {
         page: SpaceSettingsPage.ActivityPage,
-        name: 'Activity',
+        name: t('features:space-settings.activity'),
         icon: Icons.Clock,
       },
       {
@@ -80,8 +82,9 @@ const useSpaceSettingsMenuItems = (): SpaceSettingsMenuItem[] =>
         icon: Icons.Terminal,
       },
     ],
-    []
+    [t]
   );
+};
 
 type SpaceSettingsProps = {
   initialPageData?: SpaceSettingsPageData;

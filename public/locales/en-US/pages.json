@@ -180,7 +180,6 @@
 		},
 		"inbox": {
 			"inbox": "Inbox",
-			"open": "Open",
 			"notifications": "Notifications",
 			"invites": "Invites",
 			"no_notifications": "No Notifications",

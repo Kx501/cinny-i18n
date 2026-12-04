@@ -408,7 +408,7 @@
 			"no_members": "没有“{{filter}}”成员"
         },
         "activity": {
-			"_activity": "活动",
+            "activity": "活动",
             "activity_types": "活动类型",
             "access_privacy": "访问与隐私",
             "by_type": "按类型",
@@ -520,11 +520,12 @@
 		}
 	},
 	"room-settings": {
+		"activity": "活动",
 		"_general": "常规",
-		"_members": "成员",
+		"members": "成员",
 		"_permissions": "权限",
-		"_emojis_stickers": "表情符号和贴纸",
-		"_developer_tools": "开发者工具",
+		"emojis_stickers": "表情符号和贴纸",
+		"developer_tools": "开发者工具",
 		"general": {
 			"general": "常规",
 			"options": "选项",
@@ -569,6 +570,7 @@
 		}
 	},
 	"space-settings": {
+		"activity": "活动",
 		"general": {
 			"general": "常规",
 			"options": "选项",

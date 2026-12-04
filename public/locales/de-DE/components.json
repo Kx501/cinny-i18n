@@ -1,15 +1,6 @@
 {
 	"backup_cannot_be_verified": "Die Schlüsselsicherung kann nicht gestartet werden, da sie nicht verifiziert werden konnte.",
 	"setup_progress": "Einrichtungsfortschritt",
-	"setup_bootstrapCrossSinging": "Kreuzsignierung wird eingerichtet",
-	"setup_putMasterAccountData": "Hauptsignaturschlüssel wird gesichert",
-	"setup_putSelfAccountData": "Selbstsignaturschlüssel wird gesichert",
-	"setup_putUserAcountData": "Benutzersignaturschlüssel wird gesichert",
-	"setup_verfiyOwnDevice": "Dieses Gerät wird verifiziert",
-	"setup_postBackupVersion": "Sicheres Backup wird erstellt",
-	"setup_putBackupAccountData": "Backupschlüssel wird gesichert",
-	"setup_putRecoveryKeyAccountData": "Wiederherstellungsschlüsseldaten werden gespeichert",
-	"setup_putDefaultKeyAccountData": "Wiederherstellungsschlüssel wird eingerichtet",
 	"logout": "Abmelden",
 	"unverified_device": "Nicht verifiziertes Gerät",
 	"verify_your_device_before": "Verifizieren Sie Ihr Gerät vor dem Abmelden, um Ihre verschlüsselten Nachrichten zu speichern.",
@@ -63,7 +54,6 @@
 	"open_file": "Datei öffnen",
 	"open_pdf": "PDF öffnen",
 	"retry_download": "Download wiederholen",
-
 	"backup_details": "Backup-Details",
 	"version": "Version",
 	"keys": "Schlüssel",

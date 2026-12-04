@@ -57,7 +57,6 @@
 			"message_layout": "Nachrichtenlayout",
 			"message_spacing": "Nachrichtenabstand",
 			"legacy_username_color": "Legacy-Benutzernamenfarbe",
-
 			"hide_profile_change": "Profiländerungen ausblenden",
 			"disable_media_auto": "Medien-Autoload deaktivieren",
 			"url_preview": "URL-Vorschau",
@@ -239,13 +238,15 @@
 			"yet_another_matrix": "Noch ein Matrix-Client.",
 			"clear_cache": "Cache löschen",
 			"credits": "Danksagungen",
-
 			"the_twemoji_colr": "Die <a href=\"https://github.com/mozilla/twemoji-colr\" target=\"_blank\" rel=\"noreferrer noopener\">twemoji-colr</a>-Schriftart ist © <a href=\"https://mozilla.org/\" target=\"_blank\" rel=\"noreferrer noopener\">Mozilla Foundation</a> und wird unter den Bedingungen der <a href=\"http://www.apache.org/licenses/LICENSE-2.0\" target=\"_blank\" rel=\"noreferrer noopener\">Apache 2.0</a> verwendet.",
 			"the_twemoji": "Die <a href=\"https://twemoji.twitter.com\" target=\"_blank\" rel=\"noreferrer noopener\">Twemoji</a>-Emoji-Kunst ist © <a href=\"https://twemoji.twitter.com\" target=\"_blank\" rel=\"noreferrer noopener\">Twitter, Inc und andere Mitwirkende</a> und wird unter den Bedingungen der <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noreferrer noopener\">CC-BY 4.0</a> verwendet.",
 			"the_material_sound": "Die <a href=\"https://material.io/design/sound/sound-resources.html\" target=\"_blank\" rel=\"noreferrer noopener\">Material-Soundressourcen</a> sind © <a href=\"https://google.com\" target=\"_blank\" rel=\"noreferrer noopener\">Google</a> und werden unter den Bedingungen der <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noreferrer noopener\">CC-BY 4.0</a> verwendet."
 		}
 	},
 	"common-settings": {
+		"activity": {
+			"activity": "Aktivität"
+		},
 		"developer-tools": {
 			"developer_tools": "Entwickler-Tools",
 			"options": "Optionen",
@@ -400,10 +401,11 @@
 	},
 	"room-settings": {
 		"_general": "Allgemein",
-		"_members": "Mitglieder",
+		"activity": "Aktivität",
+		"members": "Mitglieder",
 		"_permissions": "Berechtigungen",
-		"_emojis_stickers": "Emojis & Sticker",
-		"_developer_tools": "Entwickler-Tools",
+		"emojis_stickers": "Emojis & Sticker",
+		"developer_tools": "Entwickler-Tools",
 		"general": {
 			"general": "Allgemein",
 			"options": "Optionen",
@@ -448,6 +450,7 @@
 		}
 	},
 	"space-settings": {
+		"activity": "Aktivität",
 		"general": {
 			"general": "Allgemein",
 			"options": "Optionen",
@@ -629,7 +632,6 @@
 		"end_to_end_encryption": "Ende-zu-Ende-Verschlüsselung",
 		"once_this_feature_is_enabled": "Sobald diese Funktion aktiviert ist, kann sie nach der Raumerstellung nicht mehr deaktiviert werden.",
 		"knock_to_join": "Anklopfen zum Beitreten",
-		"anyone_can_send_request_to_join_this_room": "Jeder kann eine Anfrage senden, um diesem Raum beizutreten.",
 		"allow_federation": "Föderation erlauben",
 		"users_from_other_servers_can_join": "Benutzer von anderen Servern können beitreten.",
 		"server_rate_limited": "Server hat Ihre Anfrage für {{minutes}} Minuten begrenzt!",
@@ -642,7 +644,6 @@
 		"options": "Optionen",
 		"advanced_options": "Erweiterte Optionen",
 		"knock_to_join": "Anklopfen zum Beitreten",
-		"anyone_can_send_request_to_join_this_space": "Jeder kann eine Anfrage senden, um diesem Raum beizutreten.",
 		"allow_federation": "Föderation erlauben",
 		"users_from_other_servers_can_join": "Benutzer von anderen Servern können beitreten.",
 		"server_rate_limited": "Server hat Ihre Anfrage für {{minutes}} Minuten begrenzt!",
