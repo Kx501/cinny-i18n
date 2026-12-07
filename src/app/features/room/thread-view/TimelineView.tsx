@@ -44,7 +44,7 @@ import { usePowerLevelTags, usePowerLevelTagsState } from '../../../hooks/usePow
 import { ThreadTimeline } from '../../../../client/room/ThreadTimeline';
 import { useObservableValue, useObservableValueListener } from '../../../hooks/useObservableValue';
 import { useClient } from '../../../hooks/useClient';
-import { useRoomMembersAPI } from '../../../hooks/useRoomMembers';
+import { useRoomMembersAPI, useRoomMembersAPIWithCache } from '../../../hooks/useRoomMembers';
 import { useGetRoomName } from '../../../hooks/storage/useGetRoomName';
 import { useRoomHeroes } from '../../../hooks/storage/useRoomHeros';
 import {
@@ -160,7 +160,7 @@ export function TimelineView({ timeline, threadInputRef, editor, eventId }: Time
   const getRoomHeroes = useRoomHeroes();
   const getRoomName = useGetRoomName(getRoomHeroes);
 
-  const membersAPI = useRoomMembersAPI();
+  const membersAPI = useRoomMembersAPIWithCache(roomId, useRoomMembersAPI());
   const creatorsTag = useRoomCreatorsTag();
   const powerLevelTagsState = usePowerLevelTagsState(roomId);
   const powerLevelTags = usePowerLevelTags(powerLevels, powerLevelTagsState.value);
@@ -278,8 +278,10 @@ export function TimelineView({ timeline, threadInputRef, editor, eventId }: Time
   useEffect(() => {
     if (eventId) {
       handleOpenEvent(eventId);
+      const t = ct.roomToTimeline.read.get(roomId);
+      t?.openThread(timeline.threadId);
     }
-  }, [eventId, handleOpenEvent]);
+  }, [ct, roomId, eventId, timeline, handleOpenEvent]);
 
   const handleUserClick = useUserClickHandler();
   const handleUsernameClick = useUsernameClickHandler(editor);
@@ -444,7 +446,7 @@ export function TimelineView({ timeline, threadInputRef, editor, eventId }: Time
     if (!eventJSX) return null;
 
     const dividerJSX =
-      dayDivider || replyCount ? (
+      dayDivider || replyCount || newDivider ? (
         <ComboDivider
           messageSpacing={messageSpacing}
           ts={dayDivider ? event.origin_server_ts : undefined}
@@ -477,7 +479,7 @@ export function TimelineView({ timeline, threadInputRef, editor, eventId }: Time
         />
       )}
       <Scroll ref={scrollRef} size="0" visibility="Hover" hideTrack>
-        <Box direction="Column" style={{ minHeight: '100%' }}>
+        <Box ref={timelineContainerRef} direction="Column" style={{ minHeight: '100%' }}>
           <ThreadBegins ts={threadMeta?.rootEvent.origin_server_ts ?? Date.now()} />
           <Box
             grow="No"

@@ -95,6 +95,7 @@ import { MessageEditor } from './message/MessageEditor';
 import { useSendReaction } from './hooks/useSendReaction';
 import { useWindowFocus } from '../../hooks/useWindowFocus';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
+import { useRoomNavigate } from '../../hooks/useRoomNavigate';
 
 type RoomTimelineProps = {
   eventId?: string;
@@ -253,11 +254,13 @@ export function RoomTimeline({ eventId, roomInputRef, editor, timeline }: RoomTi
     setEventLoading
   );
 
+  const { navigateRoom } = useRoomNavigate();
   useEffect(() => {
     if (eventId) {
       handleOpenEvent(eventId);
+      navigateRoom(roomId, undefined, { replace: true });
     }
-  }, [eventId, handleOpenEvent]);
+  }, [roomId, eventId, navigateRoom, handleOpenEvent]);
 
   const handleUserClick = useUserClickHandler();
   const handleUsernameClick = useUsernameClickHandler(editor);
@@ -326,6 +329,10 @@ export function RoomTimeline({ eventId, roomInputRef, editor, timeline }: RoomTi
         new Set(threadSeries.map((ev) => membersAPI.getName(ev.sender)))
       );
       const threadReplyCounts = threadSeries.length;
+      const threadHighlight =
+        focusItem && focusItem.highlight
+          ? threadSeries.some((evt) => evt.event_id === focusItem.eventId)
+          : undefined;
       threadSeries = [];
 
       return (
@@ -338,6 +345,7 @@ export function RoomTimeline({ eventId, roomInputRef, editor, timeline }: RoomTi
           dateFormatString={dateFormatString}
           messageSpacing={messageSpacing}
           count={threadReplyCounts}
+          highlight={threadHighlight}
           onClick={() => handleOpenThread(threadId)}
         />
       );
@@ -440,7 +448,7 @@ export function RoomTimeline({ eventId, roomInputRef, editor, timeline }: RoomTi
         {reactionJSX}
         {threadTimeline && (
           <ThreadSelector
-            active={threadTimeline.threadId === activeThread}
+            active={threadTimeline.threadId === activeThread?.rootId}
             thread={threadTimeline}
             hour24Clock={hour24Clock}
             dateFormatString={dateFormatString}

@@ -184,7 +184,7 @@ export function ThreadNavItems({
   const slicedThreadIds = viewMore ? threadIds : threadIds.slice(0, 5);
 
   const handleOpenThread = (threadId: string) => {
-    if (activeThread !== threadId) {
+    if (activeThread?.rootId !== threadId) {
       timeline.openThread(threadId);
     }
     if (!roomSelected) {

@@ -61,6 +61,12 @@ import { ClientContext } from '../../client/context';
 import { GetRoomMemberNameCallback } from '../hooks/useRoomMembers';
 import { GetRoomNameCallback } from '../hooks/storage/useGetRoomName';
 import { mxcToHttp } from '../../client/mxcToHttp';
+import {
+  parseMatrixUriRoom,
+  parseMatrixUriRoomEvent,
+  parseMatrixUriUser,
+  testMatrixUri,
+} from './matrix-uri';
 
 const ReactPrism = lazy(() => import('./react-prism/ReactPrism'));
 
@@ -91,6 +97,8 @@ export const makeMentionCustomProps = (
   children: content,
 });
 
+const isMatrixMention = (href: string): boolean => testMatrixTo(href) || testMatrixUri(href);
+
 export const renderMatrixMention = (
   ct: ClientContext,
   currentRoomId: string | undefined,
@@ -100,7 +108,9 @@ export const renderMatrixMention = (
   getRoomName: GetRoomNameCallback,
   noLink?: boolean
 ) => {
-  const userId = parseMatrixToUser(href);
+  const matrixUri = testMatrixUri(href);
+
+  const userId = matrixUri ? parseMatrixUriUser(href) : parseMatrixToUser(href);
   if (userId) {
     const highlight = ct.session.userId === userId;
     const name = getMemberName(userId);
@@ -120,7 +130,7 @@ export const renderMatrixMention = (
     );
   }
 
-  const matrixToRoom = parseMatrixToRoom(href);
+  const matrixToRoom = matrixUri ? parseMatrixUriRoom(href) : parseMatrixToRoom(href);
   if (matrixToRoom) {
     const { roomIdOrAlias, viaServers } = matrixToRoom;
 
@@ -150,7 +160,9 @@ export const renderMatrixMention = (
     );
   }
 
-  const matrixToRoomEvent = parseMatrixToRoomEvent(href);
+  const matrixToRoomEvent = matrixUri
+    ? parseMatrixUriRoomEvent(href)
+    : parseMatrixToRoomEvent(href);
   if (matrixToRoomEvent) {
     const { roomIdOrAlias, eventId, viaServers } = matrixToRoomEvent;
     const mentionRoomId = isRoomAlias(roomIdOrAlias)
@@ -192,7 +204,7 @@ export const factoryRenderLinkifyWithMention = (
     attributes,
     content,
   }) => {
-    if (tagName === 'a' && testMatrixTo(tryDecodeURIComponent(attributes.href))) {
+    if (tagName === 'a' && isMatrixMention(tryDecodeURIComponent(attributes.href))) {
       const mention = mentionRender(tryDecodeURIComponent(attributes.href));
       if (mention) return mention;
     }
@@ -524,7 +536,7 @@ export const getReactCustomHtmlParser = (
           }
         }
 
-        if (name === 'a' && testMatrixTo(tryDecodeURIComponent(props.href))) {
+        if (name === 'a' && isMatrixMention(tryDecodeURIComponent(props.href))) {
           const content = children.find((child) => !(child instanceof DOMText))
             ? undefined
             : children.map((c) => (c instanceof DOMText ? c.data : '')).join();
@@ -684,7 +696,7 @@ export const getReactCustomHtmlInlineParser = (
         }
 
         if (name === 'a') {
-          if (testMatrixTo(tryDecodeURIComponent(props.href))) {
+          if (isMatrixMention(tryDecodeURIComponent(props.href))) {
             const content = children.find((child) => !(child instanceof DOMText))
               ? undefined
               : children.map((c) => (c instanceof DOMText ? c.data : '')).join();
